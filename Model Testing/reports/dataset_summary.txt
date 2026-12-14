@@ -1,0 +1,82 @@
+Data dir: D:\Deep Learning\Model Testing\Data\genres_original
+Files found: 1000   readable: 999   failed: 1
+Per genre (readable): blues=100, classical=100, country=100, disco=100, hiphop=100, jazz=99, metal=100, pop=100, reggae=100, rock=100
+
+FAILED FILES:
+  jazz.00054.wav: Error: file does not start with RIFF id
+
+Sample rates: {22050: 999}
+Channels:     {1: 999}
+Bit depth:    {16: 999}
+Duration (s): min=29.932 max=30.649 mean=30.024
+
+Loudness by genre (mean RMS dBFS / mean % clipped samples / files with any clipping):
+  blues       -17.14 dB  0.000%   12 files
+  classical   -28.35 dB  0.000%    0 files
+  country     -18.10 dB  0.000%    9 files
+  disco       -17.11 dB  0.001%   10 files
+  hiphop      -14.69 dB  0.016%   23 files
+  jazz        -21.64 dB  0.000%    0 files
+  metal       -16.82 dB  0.004%   31 files
+  pop         -13.75 dB  0.041%   69 files
+  reggae      -18.07 dB  0.004%   10 files
+  rock        -18.00 dB  0.000%   16 files
+
+Clips with >10% near-silent 100ms frames:
+  classical.00080.wav: 11.33%
+
+Exact duplicate audio (identical bytes):
+  ['disco.00098.wav', 'disco.00099.wav']
+  ['hiphop.00039.wav', 'hiphop.00045.wav']
+  ['hiphop.00076.wav', 'hiphop.00078.wav']
+  ['metal.00034.wav', 'metal.00094.wav']
+  ['metal.00040.wav', 'metal.00061.wav']
+  ['metal.00041.wav', 'metal.00062.wav']
+  ['metal.00042.wav', 'metal.00063.wav']
+  ['metal.00043.wav', 'metal.00064.wav']
+  ['metal.00044.wav', 'metal.00065.wav']
+  ['metal.00045.wav', 'metal.00066.wav']
+  ['metal.00058.wav', 'rock.00016.wav']
+  ['pop.00054.wav', 'pop.00060.wav']
+  ['pop.00067.wav', 'pop.00071.wav']
+  ['reggae.00081.wav', 'reggae.00082.wav']
+
+Near-duplicate pairs (fingerprint corr > 0.95): 38
+  1.000  hiphop.00039.wav  <->  hiphop.00045.wav
+  1.000  metal.00034.wav  <->  metal.00094.wav
+  1.000  metal.00058.wav  <->  rock.00016.wav
+  1.000  metal.00045.wav  <->  metal.00066.wav
+  1.000  metal.00041.wav  <->  metal.00062.wav
+  1.000  disco.00098.wav  <->  disco.00099.wav
+  1.000  metal.00042.wav  <->  metal.00063.wav
+  1.000  metal.00044.wav  <->  metal.00065.wav
+  1.000  metal.00043.wav  <->  metal.00064.wav
+  1.000  pop.00054.wav  <->  pop.00060.wav
+  1.000  metal.00040.wav  <->  metal.00061.wav
+  1.000  hiphop.00076.wav  <->  hiphop.00078.wav
+  1.000  reggae.00081.wav  <->  reggae.00082.wav
+  1.000  pop.00067.wav  <->  pop.00071.wav
+  1.000  jazz.00035.wav  <->  jazz.00055.wav
+  1.000  jazz.00033.wav  <->  jazz.00051.wav
+  1.000  jazz.00045.wav  <->  jazz.00071.wav
+  1.000  jazz.00039.wav  <->  jazz.00065.wav
+  1.000  jazz.00046.wav  <->  jazz.00072.wav
+  1.000  jazz.00040.wav  <->  jazz.00067.wav
+  1.000  jazz.00042.wav  <->  jazz.00068.wav
+  1.000  jazz.00036.wav  <->  jazz.00058.wav
+  0.999  jazz.00034.wav  <->  jazz.00053.wav
+  0.999  jazz.00044.wav  <->  jazz.00070.wav
+  0.999  jazz.00037.wav  <->  jazz.00060.wav
+  0.998  jazz.00038.wav  <->  jazz.00062.wav
+  0.996  reggae.00073.wav  <->  reggae.00074.wav
+  0.996  pop.00087.wav  <->  pop.00090.wav
+  0.994  pop.00030.wav  <->  pop.00031.wav
+  0.993  jazz.00043.wav  <->  jazz.00069.wav
+  0.991  pop.00056.wav  <->  pop.00059.wav
+  0.990  pop.00015.wav  <->  pop.00022.wav
+  0.984  pop.00052.wav  <->  pop.00057.wav
+  0.978  pop.00047.wav  <->  pop.00080.wav
+  0.969  disco.00060.wav  <->  disco.00089.wav
+  0.963  reggae.00091.wav  <->  reggae.00092.wav
+  0.960  disco.00050.wav  <->  disco.00051.wav
+  0.957  disco.00051.wav  <->  disco.00070.wav

@@ -1,0 +1,24 @@
+# Optuna search for M5 MERT fine-tuning (starts from the linear probe of the same split).
+# Fixed train/val split only; the winner is confirmed with 5-fold CV, the test set stays locked.
+study: mert_ft_v1
+base: configs/m5_mert_ft.yaml
+prepare: configs/m5_mert_probe.yaml
+fold: -1
+seed: 42
+overrides:
+  eval_train_every_epoch: false
+  epochs: 8
+  patience: 3
+pruner: {random_trials: 4, startup_trials: 3, warmup_epochs: 3}
+space:
+  lr: {type: float, low: 5.0e-6, high: 1.0e-4, log: true}           # top transformer layer
+  head_lr: {type: float, low: 1.0e-4, high: 2.0e-3, log: true}
+  layer_decay: {type: float, low: 0.6, high: 0.95}
+  mert.train_layers: {type: categorical, choices: [4, 8, 12]}
+  # crop_seconds fixed at 5 s (MERT pretraining length); 10 s doubled the cost per trial
+  augment: {type: categorical, choices: [none, mask, mask_mixup]}
+presets:
+  augment:
+    none: {mert: {mask_time_prob: 0.0}, mixup_alpha: 0}
+    mask: {mert: {mask_time_prob: 0.05}, mixup_alpha: 0}
+    mask_mixup: {mert: {mask_time_prob: 0.05}, mixup_alpha: 0.3}

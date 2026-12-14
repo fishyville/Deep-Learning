@@ -1,0 +1,23 @@
+# M3 stage 1: PANNs CNN14 linear probe. The whole pretrained CNN is frozen (eval mode: AudioSet BatchNorm
+# statistics, no dropout); only a new Dropout -> Linear(2048, 10) head on the 2048-d embedding learns.
+name: m3_panns_probe
+model: panns
+data: panns
+protocol: A
+epochs: 20
+batch: 32
+crop_frames: 1000          # 10-s random window per clip per epoch (CNN14's pretraining length)
+crops_per_clip: 1
+eval_hop: 500              # evaluation: 5 overlapping 10-s windows cover the whole 29.9-s clip
+lr: 2.0e-3                 # head lr
+weight_decay: 1.0e-3
+label_smoothing: 0.1
+warmup_frac: 0.1
+patience: 6
+eval_train_every_epoch: false   # frozen backbone: train F1 is measured once at the end (saves ~85% of the time)
+mixup_alpha: 0
+aug: {}
+eval_clips_per_chunk: 16
+panns:
+  train_blocks: 0
+  head_dropout: 0.5

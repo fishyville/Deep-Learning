@@ -1,0 +1,23 @@
+# M5 stage 1: MERT-v1-95M linear probe. The whole pretrained music transformer is frozen (eval mode);
+# only learned layer weights over its 13 hidden states + Dropout -> Linear(768, 10) learn.
+name: m5_mert_probe
+model: mert
+data: mert
+protocol: A
+epochs: 15
+batch: 16
+crop_seconds: 5            # MERT was pretrained on 5-s excerpts
+crops_per_clip: 1          # one random 5-s window per clip per epoch
+eval_hop_seconds: 5        # evaluation: 6 windows (5-s hop + one at the end) cover the whole 29.9-s clip
+lr: 2.0e-3                 # head lr
+weight_decay: 1.0e-3
+label_smoothing: 0.1
+warmup_frac: 0.1
+patience: 5
+eval_train_every_epoch: false   # frozen backbone: train F1 is measured once at the end
+mixup_alpha: 0
+aug: {}                    # waveform input: no spectrogram masking here (see mert.mask_time_prob)
+eval_clips_per_chunk: 3    # 8 clips needed 10.5 GB (> 8 GB VRAM -> ~8x slower); 3 clips ~3 GB
+mert:
+  train_layers: 0
+  head_dropout: 0.1

@@ -1,0 +1,25 @@
+# Optuna search for M3 PANNs CNN14 fine-tuning (starts from the linear probe of the same split).
+# Fixed train/val split only (690 / 139 clips); the winner is confirmed with 5-fold CV, test stays locked.
+study: panns_ft_v1
+base: configs/m3_panns_ft.yaml
+prepare: configs/m3_panns_probe.yaml    # trained once first if runs/m3_panns_probe_s42/best.pt is missing
+fold: -1
+seed: 42
+overrides:
+  eval_train_every_epoch: false
+  epochs: 15
+  patience: 5
+pruner: {random_trials: 6, startup_trials: 4, warmup_epochs: 4}
+space:
+  lr: {type: float, low: 1.0e-5, high: 5.0e-4, log: true}           # fc1 + top conv block
+  head_lr: {type: float, low: 1.0e-4, high: 3.0e-3, log: true}
+  layer_decay: {type: float, low: 0.5, high: 1.0}
+  weight_decay: {type: float, low: 1.0e-4, high: 5.0e-2, log: true}
+  panns.train_blocks: {type: categorical, choices: [2, 4, 6]}
+  crop_frames: {type: categorical, choices: [500, 1000]}            # 5-s or 10-s windows
+  augment: {type: categorical, choices: [none, specaug, specaug_mixup]}
+presets:
+  augment:
+    none: {aug: {}, mixup_alpha: 0}
+    specaug: {aug: {specaug: {n_freq: 2, max_f: 8, n_time: 2, max_t: 100}}, mixup_alpha: 0}
+    specaug_mixup: {aug: {specaug: {n_freq: 2, max_f: 8, n_time: 2, max_t: 100}}, mixup_alpha: 0.3}

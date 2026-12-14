@@ -1,0 +1,27 @@
+# M5 stage 2: MERT fine-tune, starting from the linear probe of the same split (LP-FT, as for AST/PANNs).
+# Layer-wise lr decay over the 12 transformer layers; tuned by Optuna (configs/tune_mert_ft.yaml).
+name: m5_mert_ft
+model: mert
+data: mert
+protocol: A
+init_from: runs/m5_mert_probe{fold_tag}_s{seed}/best.pt
+epochs: 12
+batch: 8
+crop_seconds: 5
+crops_per_clip: 1
+eval_hop_seconds: 5
+lr: 2.0e-5
+layer_decay: 0.8
+head_lr: 5.0e-4
+weight_decay: 1.0e-2
+label_smoothing: 0.1
+warmup_frac: 0.1
+grad_clip: 1.0
+patience: 4
+mixup_alpha: 0
+aug: {}
+eval_clips_per_chunk: 3    # 8 clips needed 10.5 GB (> 8 GB VRAM -> ~8x slower); 3 clips ~3 GB
+mert:
+  train_layers: 12
+  head_dropout: 0.1
+  mask_time_prob: 0.05     # HuBERT/MERT's own masking of latent time steps (its built-in SpecAugment)

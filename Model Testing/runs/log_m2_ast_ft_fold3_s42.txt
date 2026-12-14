@@ -1,0 +1,21 @@
+W1120 15:16:44.690000 36952 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   7%|6         | 13/199 [00:00<00:01, 117.93it/s]Loading weights:  13%|#2        | 25/199 [00:00<00:01, 101.65it/s]Loading weights:  18%|#8        | 36/199 [00:00<00:01, 96.06it/s] Loading weights:  26%|##5       | 51/199 [00:00<00:01, 111.19it/s]Loading weights:  32%|###1      | 63/199 [00:00<00:01, 110.71it/s]Loading weights:  39%|###9      | 78/199 [00:00<00:01, 116.96it/s]Loading weights:  47%|####7     | 94/199 [00:00<00:00, 121.66it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 218.27it/s]
+[transformers] [1mASTModel LOAD REPORT[0m from: pretrained/ast-audioset
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+classifier.layernorm.weight | UNEXPECTED |  | 
+classifier.layernorm.bias   | UNEXPECTED |  | 
+classifier.dense.weight     | UNEXPECTED |  | 
+classifier.dense.bias       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+initialised from runs\m2_ast_probe_fold3_s42\best.pt
+m2_ast_ft_fold3_s42: 86.196 M trainable / 86.2 M params | train 663 clips, val 166 clips | device cuda
+ep   1 | batch loss 2.016 | train F1 0.893 acc 0.893 | val F1 0.835 acc 0.837 loss 0.563 *
+ep   5 | batch loss 1.496 | train F1 0.850 acc 0.858 | val F1 0.856 acc 0.861 loss 0.598 *
+ep  10 | batch loss 1.244 | train F1 0.803 acc 0.830 | val F1 0.777 acc 0.795 loss 0.689
+early stop at epoch 10 (best epoch 5)
+
+BEST epoch 5: train F1 0.850 | val acc 0.861 F1 0.856 | gap -0.006 | 70.9 min | allocated 2.33 GB, peak 6.09 GB / 8.0 GB
+val per-class F1: {'blues': 0.86, 'classical': 1.0, 'country': 0.91, 'disco': 0.88, 'hiphop': 0.89, 'jazz': 0.94, 'metal': 0.88, 'pop': 0.81, 'reggae': 0.76, 'rock': 0.62}

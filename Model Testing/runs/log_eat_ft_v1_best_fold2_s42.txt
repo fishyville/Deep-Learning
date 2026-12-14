@@ -1,0 +1,8 @@
+initialised from runs\m4_eat_probe_fold2_s42\best.pt
+eat_ft_v1_best_fold2_s42: 4.175 M trainable / 4.2 M params | train 663 clips, val 166 clips | device cuda
+ep   1 | batch loss 1.398 | train F1 0.971 acc 0.971 | val F1 0.879 acc 0.880 loss 0.492 *
+ep   5 | batch loss 0.939 | train F1 0.941 acc 0.941 | val F1 0.859 acc 0.861 loss 0.471
+early stop at epoch 9 (best epoch 1)
+
+BEST epoch 1: train F1 0.971 | val acc 0.880 F1 0.879 | gap 0.092 | 2.2 min | allocated 0.69 GB, peak 4.73 GB / 8.0 GB
+val per-class F1: {'blues': 0.86, 'classical': 1.0, 'country': 0.91, 'disco': 0.89, 'hiphop': 0.9, 'jazz': 0.93, 'metal': 0.88, 'pop': 0.89, 'reggae': 0.8, 'rock': 0.73}

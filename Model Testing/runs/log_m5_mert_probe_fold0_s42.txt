@@ -1,0 +1,15 @@
+W1124 00:27:55.168000 56872 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+m5_mert_probe_fold0_s42: 0.008 M trainable / 94.4 M params | train 663 clips, val 166 clips | device cuda
+ep   1 | batch loss 2.287 | train F1 nan acc nan | val F1 0.339 acc 0.434 loss 2.212 *
+ep   2 | batch loss 2.132 | train F1 nan acc nan | val F1 0.471 acc 0.512 loss 1.989 *
+ep   3 | batch loss 1.937 | train F1 nan acc nan | val F1 0.714 acc 0.711 loss 1.787 *
+ep   5 | batch loss 1.667 | train F1 nan acc nan | val F1 0.742 acc 0.753 loss 1.523 *
+ep   7 | batch loss 1.498 | train F1 nan acc nan | val F1 0.776 acc 0.783 loss 1.367 *
+ep  10 | batch loss 1.362 | train F1 nan acc nan | val F1 0.776 acc 0.783 loss 1.251
+ep  12 | batch loss 1.334 | train F1 nan acc nan | val F1 0.777 acc 0.783 loss 1.222 *
+ep  13 | batch loss 1.337 | train F1 nan acc nan | val F1 0.783 acc 0.789 loss 1.217 *
+ep  14 | batch loss 1.342 | train F1 nan acc nan | val F1 0.789 acc 0.795 loss 1.215 *
+ep  15 | batch loss 1.318 | train F1 nan acc nan | val F1 0.789 acc 0.795 loss 1.215 *
+
+BEST epoch 15: train F1 0.852 | val acc 0.795 F1 0.789 | gap 0.063 | 5.1 min | allocated 0.38 GB, peak 2.87 GB / 8.0 GB
+val per-class F1: {'blues': 0.87, 'classical': 0.9, 'country': 0.74, 'disco': 0.79, 'hiphop': 0.86, 'jazz': 0.8, 'metal': 0.86, 'pop': 0.76, 'reggae': 0.71, 'rock': 0.6}

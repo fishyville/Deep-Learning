@@ -1,0 +1,27 @@
+{
+  "name": "m1_cnn_noaug",
+  "model": "cnn",
+  "data": "mel",
+  "epochs": 100,
+  "batch": 64,
+  "crops_per_clip": 8,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "label_smoothing": 0.1,
+  "patience": 15,
+  "mixup_alpha": 0,
+  "cnn": {
+    "base": 32,
+    "conv_dropout": [
+      0.1,
+      0.1,
+      0.2,
+      0.2
+    ],
+    "head_dropout": 0.5
+  },
+  "aug": {},
+  "fold": 1,
+  "seed": 42,
+  "run": "m1_cnn_noaug_fold1_s42"
+}

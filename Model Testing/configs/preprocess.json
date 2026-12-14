@@ -1,0 +1,26 @@
+{
+  "sr": 22050,
+  "clip_seconds": 29.9,
+  "n_fft": 2048,
+  "hop": 512,
+  "n_mels": 128,
+  "fmin": 0.0,
+  "fmax": 11025.0,
+  "target_rms_db": -20.0,
+  "segment_seconds": 3.0,
+  "segment_frames": 129,
+  "mel_scale": "slaney",
+  "log": "power_to_db(ref=1.0, amin=1e-10)",
+  "genres": [
+    "blues",
+    "classical",
+    "country",
+    "disco",
+    "hiphop",
+    "jazz",
+    "metal",
+    "pop",
+    "reggae",
+    "rock"
+  ]
+}

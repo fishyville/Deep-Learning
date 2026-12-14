@@ -1,0 +1,28 @@
+# Optuna search for M1 (CNN from scratch). One trial ~4-8 min; bad trials are pruned after ~15 epochs.
+study: cnn_v1
+base: configs/m1_cnn_noaug.yaml
+fold: -1                    # fixed train/val split (690 / 139 clips); confirm the winner with 5-fold CV
+seed: 42
+overrides:
+  eval_train_every_epoch: false
+pruner: {random_trials: 8, startup_trials: 5, warmup_epochs: 15}
+space:
+  lr: {type: float, low: 3.0e-4, high: 3.0e-3, log: true}
+  weight_decay: {type: float, low: 1.0e-4, high: 3.0e-2, log: true}
+  batch: {type: categorical, choices: [32, 64, 128]}
+  label_smoothing: {type: float, low: 0.0, high: 0.2}
+  crop_frames: {type: categorical, choices: [129, 215]}          # 3-s or 5-s training/eval windows
+  cnn.base: {type: categorical, choices: [16, 32, 48]}           # channels: 16 -> 0.15 M, 32 -> 0.6 M, 48 -> 1.3 M params
+  cnn.head_dropout: {type: float, low: 0.2, high: 0.6}
+  conv_dropout: {type: categorical, choices: [low, mid, high]}
+  augment: {type: categorical, choices: [none, mixup, light, full]}
+presets:
+  conv_dropout:
+    low: {cnn: {conv_dropout: [0.05, 0.05, 0.1, 0.1]}}
+    mid: {cnn: {conv_dropout: [0.1, 0.1, 0.2, 0.2]}}
+    high: {cnn: {conv_dropout: [0.2, 0.2, 0.3, 0.3]}}
+  augment:
+    none: {aug: {}, mixup_alpha: 0}
+    mixup: {aug: {}, mixup_alpha: 0.2}
+    light: {aug: {gain_db: 3, specaug: {n_freq: 1, max_f: 10, n_time: 1, max_t: 10}}, mixup_alpha: 0}
+    full: {aug: {gain_db: 6, specaug: {n_freq: 2, max_f: 15, n_time: 2, max_t: 20}}, mixup_alpha: 0.3}

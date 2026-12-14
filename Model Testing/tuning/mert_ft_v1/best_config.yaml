@@ -1,0 +1,28 @@
+# Best of 6 completed Optuna trials (study mert_ft_v1, trial 6).
+# Tuning split: fold -1, val macro-F1 0.8626, gap 0.032
+# Params: {'lr': 1.3308668283979213e-05, 'head_lr': 0.00012184918333217108, 'layer_decay': 0.8727119385987027, 'mert.train_layers': 12, 'augment': 'mask'}
+name: mert_ft_v1_best
+model: mert
+data: mert
+protocol: A
+init_from: runs/m5_mert_probe{fold_tag}_s{seed}/best.pt
+epochs: 8
+batch: 8
+crop_seconds: 5
+crops_per_clip: 1
+eval_hop_seconds: 5
+lr: 1.3308668283979213e-05
+layer_decay: 0.8727119385987027
+head_lr: 0.00012184918333217108
+weight_decay: 0.01
+label_smoothing: 0.1
+warmup_frac: 0.1
+grad_clip: 1.0
+patience: 3
+mixup_alpha: 0
+aug: {}
+eval_clips_per_chunk: 3
+mert:
+  train_layers: 12
+  head_dropout: 0.1
+  mask_time_prob: 0.05

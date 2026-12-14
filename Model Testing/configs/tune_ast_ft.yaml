@@ -1,0 +1,24 @@
+# Optuna search for M2 AST fine-tuning (starts from the linear probe of the same split).
+# One trial ~10-20 min, so keep it small (8-12 trials); pruned after 3 epochs if clearly worse.
+study: ast_ft_v1
+base: configs/m2_ast_ft.yaml
+prepare: configs/m2_ast_probe.yaml      # trained once first if runs/m2_ast_probe_s42/best.pt is missing
+fold: -1
+seed: 42
+overrides:
+  eval_train_every_epoch: false
+  epochs: 12
+  patience: 4
+pruner: {random_trials: 4, startup_trials: 3, warmup_epochs: 3}
+space:
+  lr: {type: float, low: 5.0e-6, high: 5.0e-5, log: true}           # top encoder layer
+  head_lr: {type: float, low: 5.0e-5, high: 1.0e-3, log: true}
+  layer_decay: {type: float, low: 0.6, high: 0.9}
+  ast.train_layers: {type: categorical, choices: [4, 8, 12]}
+  ast.hidden_dropout: {type: categorical, choices: [0.0, 0.1]}
+  augment: {type: categorical, choices: [none, specaug, specaug_mixup]}
+presets:
+  augment:
+    none: {aug: {}, mixup_alpha: 0}
+    specaug: {aug: {specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 96}}, mixup_alpha: 0}
+    specaug_mixup: {aug: {specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 96}}, mixup_alpha: 0.3}

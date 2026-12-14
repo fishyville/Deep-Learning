@@ -1,0 +1,28 @@
+# M3 stage 2: PANNs CNN14 fine-tune, starting from the linear probe of the same split (LP-FT, as for AST).
+# Layer-wise lr: head at head_lr, fc1 + top block at lr, each lower block x layer_decay. Tuned by Optuna
+# (configs/tune_panns_ft.yaml); these are only the starting values.
+name: m3_panns_ft
+model: panns
+data: panns
+protocol: A
+init_from: runs/m3_panns_probe{fold_tag}_s{seed}/best.pt
+epochs: 20
+batch: 16
+crop_frames: 1000
+crops_per_clip: 1
+eval_hop: 500
+lr: 1.0e-4
+layer_decay: 0.8
+head_lr: 1.0e-3
+weight_decay: 1.0e-2
+label_smoothing: 0.1
+warmup_frac: 0.1
+grad_clip: 1.0
+patience: 6
+mixup_alpha: 0.3
+aug:
+  specaug: {n_freq: 2, max_f: 8, n_time: 2, max_t: 100}   # 64 mel bands -> smaller frequency masks than AST
+eval_clips_per_chunk: 16
+panns:
+  train_blocks: 6
+  head_dropout: 0.5

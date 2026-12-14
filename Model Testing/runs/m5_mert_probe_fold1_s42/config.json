@@ -1,0 +1,27 @@
+{
+  "name": "m5_mert_probe",
+  "model": "mert",
+  "data": "mert",
+  "protocol": "A",
+  "epochs": 15,
+  "batch": 16,
+  "crop_seconds": 5,
+  "crops_per_clip": 1,
+  "eval_hop_seconds": 5,
+  "lr": 0.002,
+  "weight_decay": 0.001,
+  "label_smoothing": 0.1,
+  "warmup_frac": 0.1,
+  "patience": 5,
+  "eval_train_every_epoch": false,
+  "mixup_alpha": 0,
+  "aug": {},
+  "eval_clips_per_chunk": 3,
+  "mert": {
+    "train_layers": 0,
+    "head_dropout": 0.1
+  },
+  "fold": 1,
+  "seed": 42,
+  "run": "m5_mert_probe_fold1_s42"
+}

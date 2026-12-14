@@ -1,0 +1,56 @@
+study mert_ft_v1: 0 trials already done, running 10 more (base configs/m5_mert_ft.yaml, fold -1, 2026-11-24 01:00)
+runs\m5_mert_probe_s42\best.pt missing -> training configs/m5_mert_probe.yaml first
+m5_mert_probe_s42: 0.008 M trainable / 94.4 M params | train 690 clips, val 139 clips | device cuda
+ep   1 | batch loss 2.283 | train F1 nan acc nan | val F1 0.227 acc 0.317 loss 2.217 *
+ep   2 | batch loss 2.131 | train F1 nan acc nan | val F1 0.593 acc 0.633 loss 1.982 *
+ep   3 | batch loss 1.938 | train F1 nan acc nan | val F1 0.655 acc 0.691 loss 1.787 *
+ep   4 | batch loss 1.764 | train F1 nan acc nan | val F1 0.697 acc 0.712 loss 1.630 *
+ep   5 | batch loss 1.646 | train F1 nan acc nan | val F1 0.756 acc 0.763 loss 1.509 *
+ep   7 | batch loss 1.486 | train F1 nan acc nan | val F1 0.762 acc 0.770 loss 1.346 *
+ep   9 | batch loss 1.397 | train F1 nan acc nan | val F1 0.795 acc 0.799 loss 1.254 *
+ep  10 | batch loss 1.353 | train F1 nan acc nan | val F1 0.776 acc 0.784 loss 1.225
+early stop at epoch 14 (best epoch 9)
+
+BEST epoch 9: train F1 0.833 | val acc 0.799 F1 0.795 | gap 0.038 | 4.4 min | allocated 0.38 GB, peak 2.87 GB / 8.0 GB
+val per-class F1: {'blues': 0.74, 'classical': 0.91, 'country': 0.6, 'disco': 0.77, 'hiphop': 0.89, 'jazz': 0.82, 'metal': 0.81, 'pop': 0.9, 'reggae': 0.85, 'rock': 0.67}
+
+--- trial 0: {'lr': 1.5355286838886852e-05, 'head_lr': 0.0017254716573280352, 'layer_decay': 0.8561978796339917, 'mert.train_layers': 4, 'augment': 'mask'}
+    val F1 0.793 | acc 0.799 | train F1 0.850 | gap 0.056 | best ep 5/8 | 4.1 min
+
+--- trial 1: {'lr': 4.170553216181043e-05, 'head_lr': 0.00010636066512540289, 'layer_decay': 0.939468448256698, 'mert.train_layers': 4, 'augment': 'mask_mixup'}
+    val F1 0.814 | acc 0.820 | train F1 0.885 | gap 0.071 | best ep 6/8 | 4.1 min
+
+--- trial 2: {'lr': 1.8236581424556056e-05, 'head_lr': 0.00023927528765580657, 'layer_decay': 0.8141485131528328, 'mert.train_layers': 12, 'augment': 'mask'}
+    val F1 0.862 | acc 0.856 | train F1 0.871 | gap 0.010 | best ep 6/8 | 6.6 min
+
+--- trial 3: {'lr': 2.3334818836184632e-05, 'head_lr': 0.0005898602410432696, 'layer_decay': 0.6162576444519992, 'mert.train_layers': 4, 'augment': 'mask'}
+    pruned at epoch 3 (best val F1 so far 0.779)
+
+--- trial 4: {'lr': 7.927361691602542e-05, 'head_lr': 0.0007555956472433639, 'layer_decay': 0.7177225519223628, 'mert.train_layers': 12, 'augment': 'mask'}
+    val F1 0.815 | acc 0.820 | train F1 0.851 | gap 0.036 | best ep 2/5 | 4.2 min
+
+--- trial 5: {'lr': 6.743523034490282e-06, 'head_lr': 0.0008520343767480027, 'layer_decay': 0.6361118035327709, 'mert.train_layers': 12, 'augment': 'mask'}
+    pruned at epoch 3 (best val F1 so far 0.797)
+
+--- trial 6: {'lr': 1.3308668283979213e-05, 'head_lr': 0.00012184918333217108, 'layer_decay': 0.8727119385987027, 'mert.train_layers': 12, 'augment': 'mask'}
+    val F1 0.863 | acc 0.863 | train F1 0.894 | gap 0.032 | best ep 7/8 | 6.0 min
+
+--- trial 7: {'lr': 8.097858163138629e-05, 'head_lr': 0.0002037245294330195, 'layer_decay': 0.9032762854717016, 'mert.train_layers': 12, 'augment': 'mask'}
+    pruned at epoch 3 (best val F1 so far 0.813)
+
+--- trial 8: {'lr': 7.364903192233736e-06, 'head_lr': 0.00013921510571722365, 'layer_decay': 0.9074316622728064, 'mert.train_layers': 12, 'augment': 'mask'}
+    val F1 0.844 | acc 0.842 | train F1 0.862 | gap 0.019 | best ep 6/8 | 6.0 min
+
+--- trial 9: {'lr': 5.217164393973487e-06, 'head_lr': 0.0004548506137820302, 'layer_decay': 0.8057031015484232, 'mert.train_layers': 8, 'augment': 'none'}
+    pruned at epoch 3 (best val F1 so far 0.798)
+
+mert_ft_v1: 10 trials {'COMPLETE': 6, 'PRUNED': 4}
+top trials:
+ number  value        lr   head_lr  layer_decay  mert.train_layers    augment   gap_f1  best_epoch  minutes
+      6 0.8626 1.331e-05 0.0001218       0.8727                 12       mask  0.03155           7     6.01
+      2 0.8615 1.824e-05 0.0002393       0.8141                 12       mask 0.009687           6     6.56
+      8 0.8438 7.365e-06 0.0001392       0.9074                 12       mask  0.01868           6        6
+      4 0.8149 7.927e-05 0.0007556       0.7177                 12       mask  0.03572           2     4.17
+      1 0.8136 4.171e-05 0.0001064       0.9395                  4 mask_mixup  0.07149           6     4.08
+      0 0.7934 1.536e-05  0.001725       0.8562                  4       mask  0.05637           5     4.11
+best: trial 6, val F1 0.8626 -> tuning\mert_ft_v1\best_config.yaml

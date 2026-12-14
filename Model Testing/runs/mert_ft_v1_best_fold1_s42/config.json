@@ -1,0 +1,31 @@
+{
+  "name": "mert_ft_v1_best",
+  "model": "mert",
+  "data": "mert",
+  "protocol": "A",
+  "init_from": "runs/m5_mert_probe{fold_tag}_s{seed}/best.pt",
+  "epochs": 8,
+  "batch": 8,
+  "crop_seconds": 5,
+  "crops_per_clip": 1,
+  "eval_hop_seconds": 5,
+  "lr": 1.3308668283979213e-05,
+  "layer_decay": 0.8727119385987027,
+  "head_lr": 0.00012184918333217108,
+  "weight_decay": 0.01,
+  "label_smoothing": 0.1,
+  "warmup_frac": 0.1,
+  "grad_clip": 1.0,
+  "patience": 3,
+  "mixup_alpha": 0,
+  "aug": {},
+  "eval_clips_per_chunk": 3,
+  "mert": {
+    "train_layers": 12,
+    "head_dropout": 0.1,
+    "mask_time_prob": 0.05
+  },
+  "fold": 1,
+  "seed": 42,
+  "run": "mert_ft_v1_best_fold1_s42"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "eat_ft_v1_best",
+  "model": "efficientat",
+  "data": "eat",
+  "protocol": "A",
+  "init_from": "runs/m4_eat_probe{fold_tag}_s{seed}/best.pt",
+  "epochs": 30,
+  "batch": 32,
+  "crop_frames": 1000,
+  "crops_per_clip": 1,
+  "eval_hop": 500,
+  "lr": 0.00017927415615526747,
+  "layer_decay": 0.6624908030731549,
+  "head_lr": 0.00028765966022908696,
+  "weight_decay": 0.000141096876961708,
+  "label_smoothing": 0.1,
+  "warmup_frac": 0.1,
+  "grad_clip": 1.0,
+  "patience": 8,
+  "mixup_alpha": 0,
+  "aug": {
+    "specaug": {
+      "n_freq": 2,
+      "max_f": 24,
+      "n_time": 2,
+      "max_t": 100
+    }
+  },
+  "eval_clips_per_chunk": 32,
+  "efficientat": {
+    "train_layers": 11,
+    "head_dropout": 0.2
+  },
+  "fold": 0,
+  "seed": 42,
+  "run": "eat_ft_v1_best_fold0_s42"
+}

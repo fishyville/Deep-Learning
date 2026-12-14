@@ -1,0 +1,36 @@
+# Repository root: D:\Deep Learning
+# Only these three folders (and this file) are tracked; everything else here is ignored.
+/*
+!/.gitignore
+!/Final Project/
+!/Model Testing/
+!/Handover/
+
+# ---------------------------------------------------------------- everywhere
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Word / Excel / PowerPoint lock files
+~$*
+
+# ---------------------------------------------------------------- Model Testing
+# Large or re-creatable files. GitHub refuses files over 100 MB, and these add up to about 19 GB.
+
+# GTZAN audio (1.3 GB, copyrighted): download genres_original from Kaggle into Data/
+/Model Testing/Data/
+# Features and spectrogram caches (3.6 GB): rebuilt by src/prepare_data.py
+/Model Testing/cache/
+# Downloaded pretrained weights (1.1 GB): AST, PANNs, EfficientAT, MERT
+/Model Testing/pretrained/
+# Training checkpoints (13.4 GB). Each run's config, history, plots and summary are kept.
+/Model Testing/runs/**/*.pt
+
+# ---------------------------------------------------------------- Final Project
+# Final Project/.gitignore also leaves out samples/popular/ (copyrighted song previews).

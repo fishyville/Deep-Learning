@@ -1,0 +1,30 @@
+{
+  "name": "panns_ft_v1_best",
+  "model": "panns",
+  "data": "panns",
+  "protocol": "A",
+  "init_from": "runs/m3_panns_probe{fold_tag}_s{seed}/best.pt",
+  "epochs": 15,
+  "batch": 16,
+  "crop_frames": 1000,
+  "crops_per_clip": 1,
+  "eval_hop": 500,
+  "lr": 0.0004736386996770724,
+  "layer_decay": 0.6162867275800745,
+  "head_lr": 0.0012720521701192523,
+  "weight_decay": 0.0018050792773778828,
+  "label_smoothing": 0.1,
+  "warmup_frac": 0.1,
+  "grad_clip": 1.0,
+  "patience": 5,
+  "mixup_alpha": 0,
+  "aug": {},
+  "eval_clips_per_chunk": 16,
+  "panns": {
+    "train_blocks": 4,
+    "head_dropout": 0.5
+  },
+  "fold": 4,
+  "seed": 42,
+  "run": "panns_ft_v1_best_fold4_s42"
+}

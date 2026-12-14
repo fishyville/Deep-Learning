@@ -1,0 +1,15 @@
+m3_panns_probe_fold2_s42: 0.020 M trainable / 79.7 M params | train 663 clips, val 166 clips | device cuda
+ep   1 | batch loss 2.287 | train F1 nan acc nan | val F1 0.473 acc 0.518 loss 2.125 *
+ep   2 | batch loss 1.890 | train F1 nan acc nan | val F1 0.764 acc 0.765 loss 1.477 *
+ep   3 | batch loss 1.401 | train F1 nan acc nan | val F1 0.783 acc 0.783 loss 1.097 *
+ep   4 | batch loss 1.202 | train F1 nan acc nan | val F1 0.800 acc 0.801 loss 0.931 *
+ep   5 | batch loss 1.115 | train F1 nan acc nan | val F1 0.799 acc 0.801 loss 0.848
+ep   6 | batch loss 1.074 | train F1 nan acc nan | val F1 0.810 acc 0.807 loss 0.799 *
+ep   8 | batch loss 1.040 | train F1 nan acc nan | val F1 0.815 acc 0.813 loss 0.747 *
+ep  10 | batch loss 1.024 | train F1 nan acc nan | val F1 0.816 acc 0.813 loss 0.715 *
+ep  12 | batch loss 1.003 | train F1 nan acc nan | val F1 0.821 acc 0.819 loss 0.705 *
+ep  15 | batch loss 0.990 | train F1 nan acc nan | val F1 0.809 acc 0.807 loss 0.689
+early stop at epoch 18 (best epoch 12)
+
+BEST epoch 12: train F1 0.856 | val acc 0.819 F1 0.821 | gap 0.035 | 2.4 min | allocated 0.62 GB, peak 3.10 GB / 8.0 GB
+val per-class F1: {'blues': 0.78, 'classical': 1.0, 'country': 0.76, 'disco': 0.77, 'hiphop': 0.84, 'jazz': 0.97, 'metal': 0.9, 'pop': 0.78, 'reggae': 0.75, 'rock': 0.67}

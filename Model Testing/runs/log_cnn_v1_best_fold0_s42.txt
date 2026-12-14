@@ -1,0 +1,29 @@
+cnn_v1_best_fold0_s42: 0.587 M trainable / 0.6 M params | train 663 clips, val 166 clips | device cuda
+ep   1 | batch loss 2.951 | train F1 0.321 acc 0.377 | val F1 0.262 acc 0.337 loss 1.875 *
+ep   2 | batch loss 2.331 | train F1 0.422 acc 0.468 | val F1 0.360 acc 0.434 loss 1.603 *
+ep   3 | batch loss 2.032 | train F1 0.545 acc 0.572 | val F1 0.530 acc 0.566 loss 1.400 *
+ep   5 | batch loss 1.638 | train F1 0.694 acc 0.697 | val F1 0.648 acc 0.651 loss 1.090 *
+ep   7 | batch loss 1.419 | train F1 0.728 acc 0.730 | val F1 0.693 acc 0.699 loss 0.940 *
+ep  10 | batch loss 1.176 | train F1 0.778 acc 0.783 | val F1 0.711 acc 0.723 loss 0.857 *
+ep  11 | batch loss 1.123 | train F1 0.797 acc 0.807 | val F1 0.726 acc 0.735 loss 0.785 *
+ep  12 | batch loss 1.101 | train F1 0.878 acc 0.881 | val F1 0.814 acc 0.819 loss 0.707 *
+ep  15 | batch loss 0.950 | train F1 0.798 acc 0.811 | val F1 0.723 acc 0.741 loss 0.800
+ep  17 | batch loss 0.874 | train F1 0.926 acc 0.926 | val F1 0.840 acc 0.843 loss 0.628 *
+ep  20 | batch loss 0.796 | train F1 0.930 acc 0.931 | val F1 0.773 acc 0.771 loss 0.628
+ep  24 | batch loss 0.690 | train F1 0.956 acc 0.956 | val F1 0.848 acc 0.849 loss 0.530 *
+ep  25 | batch loss 0.643 | train F1 0.975 acc 0.974 | val F1 0.829 acc 0.831 loss 0.586
+ep  29 | batch loss 0.586 | train F1 0.986 acc 0.986 | val F1 0.854 acc 0.855 loss 0.518 *
+ep  30 | batch loss 0.568 | train F1 0.965 acc 0.964 | val F1 0.815 acc 0.819 loss 0.590
+ep  33 | batch loss 0.528 | train F1 0.989 acc 0.989 | val F1 0.854 acc 0.855 loss 0.524 *
+ep  35 | batch loss 0.506 | train F1 0.989 acc 0.989 | val F1 0.816 acc 0.825 loss 0.588
+ep  40 | batch loss 0.445 | train F1 0.997 acc 0.997 | val F1 0.858 acc 0.855 loss 0.500 *
+ep  45 | batch loss 0.392 | train F1 0.995 acc 0.995 | val F1 0.826 acc 0.825 loss 0.521
+ep  48 | batch loss 0.372 | train F1 1.000 acc 1.000 | val F1 0.870 acc 0.873 loss 0.482 *
+ep  49 | batch loss 0.366 | train F1 1.000 acc 1.000 | val F1 0.878 acc 0.880 loss 0.444 *
+ep  50 | batch loss 0.357 | train F1 1.000 acc 1.000 | val F1 0.860 acc 0.861 loss 0.495
+ep  55 | batch loss 0.338 | train F1 1.000 acc 1.000 | val F1 0.858 acc 0.861 loss 0.466
+ep  60 | batch loss 0.316 | train F1 1.000 acc 1.000 | val F1 0.859 acc 0.861 loss 0.471
+early stop at epoch 64 (best epoch 49)
+
+BEST epoch 49: train F1 1.000 | val acc 0.880 F1 0.878 | gap 0.122 | 12.6 min | allocated 0.29 GB, peak 3.91 GB / 8.0 GB
+val per-class F1: {'blues': 1.0, 'classical': 0.95, 'country': 0.83, 'disco': 0.88, 'hiphop': 0.94, 'jazz': 0.87, 'metal': 0.88, 'pop': 0.81, 'reggae': 0.86, 'rock': 0.76}

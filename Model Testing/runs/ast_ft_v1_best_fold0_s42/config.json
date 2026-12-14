@@ -1,0 +1,38 @@
+{
+  "name": "ast_ft_v1_best",
+  "model": "ast",
+  "data": "ast",
+  "protocol": "A",
+  "init_from": "runs/m2_ast_probe{fold_tag}_s{seed}/best.pt",
+  "epochs": 12,
+  "batch": 8,
+  "crops_per_clip": 1,
+  "eval_hop": 982,
+  "lr": 4.830893669511474e-05,
+  "layer_decay": 0.897708799638101,
+  "head_lr": 0.0002645197689504761,
+  "weight_decay": 0.01,
+  "label_smoothing": 0.1,
+  "warmup_frac": 0.1,
+  "grad_clip": 1.0,
+  "patience": 4,
+  "mixup_alpha": 0.3,
+  "aug": {
+    "specaug": {
+      "n_freq": 2,
+      "max_f": 24,
+      "n_time": 2,
+      "max_t": 96
+    }
+  },
+  "eval_clips_per_chunk": 16,
+  "ast": {
+    "weights": "pretrained/ast-audioset",
+    "train_layers": 12,
+    "head_dropout": 0.3,
+    "hidden_dropout": 0.0
+  },
+  "fold": 0,
+  "seed": 42,
+  "run": "ast_ft_v1_best_fold0_s42"
+}

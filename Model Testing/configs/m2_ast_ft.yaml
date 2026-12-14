@@ -1,0 +1,27 @@
+# M2 stage 2: fine-tune all 12 layers, starting from the linear-probe weights of the same fold (LP-FT).
+name: m2_ast_ft
+model: ast
+data: ast
+protocol: A
+init_from: "runs/m2_ast_probe{fold_tag}_s{seed}/best.pt"
+epochs: 20
+batch: 8
+crops_per_clip: 1
+eval_hop: 982
+lr: 3.0e-5                 # top encoder layer; x0.75 per layer below (layer-wise lr decay)
+layer_decay: 0.75
+head_lr: 1.0e-3
+weight_decay: 1.0e-2
+label_smoothing: 0.1
+warmup_frac: 0.1
+grad_clip: 1.0
+patience: 5
+mixup_alpha: 0.3
+aug:
+  specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 96}
+eval_clips_per_chunk: 16
+ast:
+  weights: pretrained/ast-audioset
+  train_layers: 12
+  head_dropout: 0.3
+  hidden_dropout: 0.1

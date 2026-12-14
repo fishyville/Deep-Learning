@@ -1,0 +1,27 @@
+# M4 stage 2: EfficientAT fine-tune, starting from the linear probe of the same split (LP-FT).
+# Layer-wise lr over the 17 feature layers; tuned by Optuna (configs/tune_eat_ft.yaml).
+name: m4_eat_ft
+model: efficientat
+data: eat
+protocol: A
+init_from: runs/m4_eat_probe{fold_tag}_s{seed}/best.pt
+epochs: 30
+batch: 32
+crop_frames: 1000
+crops_per_clip: 1
+eval_hop: 500
+lr: 1.0e-4
+layer_decay: 0.9
+head_lr: 1.0e-3
+weight_decay: 1.0e-2
+label_smoothing: 0.1
+warmup_frac: 0.1
+grad_clip: 1.0
+patience: 8
+mixup_alpha: 0.3
+aug:
+  specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 100}
+eval_clips_per_chunk: 32
+efficientat:
+  train_layers: 17
+  head_dropout: 0.2

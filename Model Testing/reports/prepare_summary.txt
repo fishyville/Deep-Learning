@@ -1,0 +1,70 @@
+Clips: 1000 found, 967 kept, 33 dropped
+Groups: 960 (6 with >1 clip)
+Similar pairs (corr >= 0.95): 38
+
+Dropped:
+  disco.00099.wav: duplicate of disco.00098.wav
+  hiphop.00045.wav: duplicate of hiphop.00039.wav
+  hiphop.00078.wav: duplicate of hiphop.00076.wav
+  jazz.00051.wav: duplicate of jazz.00033.wav
+  jazz.00053.wav: duplicate of jazz.00034.wav
+  jazz.00054.wav: unreadable: LibsndfileError: Error opening 'D:\\Deep Learning\\Model Testing\\Data\\genres_original\\jazz\\jazz.00054.wav': Format not recognised.
+  jazz.00055.wav: duplicate of jazz.00035.wav
+  jazz.00058.wav: duplicate of jazz.00036.wav
+  jazz.00060.wav: duplicate of jazz.00037.wav
+  jazz.00062.wav: duplicate of jazz.00038.wav
+  jazz.00065.wav: duplicate of jazz.00039.wav
+  jazz.00067.wav: duplicate of jazz.00040.wav
+  jazz.00068.wav: duplicate of jazz.00042.wav
+  jazz.00069.wav: duplicate of jazz.00043.wav
+  jazz.00070.wav: duplicate of jazz.00044.wav
+  jazz.00071.wav: duplicate of jazz.00045.wav
+  jazz.00072.wav: duplicate of jazz.00046.wav
+  metal.00058.wav: label conflict: same audio as metal.00058.wav, rock.00016.wav
+  metal.00061.wav: duplicate of metal.00040.wav
+  metal.00062.wav: duplicate of metal.00041.wav
+  metal.00063.wav: duplicate of metal.00042.wav
+  metal.00064.wav: duplicate of metal.00043.wav
+  metal.00065.wav: duplicate of metal.00044.wav
+  metal.00066.wav: duplicate of metal.00045.wav
+  metal.00094.wav: duplicate of metal.00034.wav
+  pop.00031.wav: duplicate of pop.00030.wav
+  pop.00059.wav: duplicate of pop.00056.wav
+  pop.00060.wav: duplicate of pop.00054.wav
+  pop.00071.wav: duplicate of pop.00067.wav
+  pop.00090.wav: duplicate of pop.00087.wav
+  reggae.00074.wav: duplicate of reggae.00073.wav
+  reggae.00082.wav: duplicate of reggae.00081.wav
+  rock.00016.wav: label conflict: same audio as metal.00058.wav, rock.00016.wav
+
+Protocol A clips per genre and split:
+split      test  train  val  All
+genre                           
+blues        14     71   15  100
+classical    14     71   15  100
+country      15     71   14  100
+disco        14     71   14   99
+hiphop       14     70   14   98
+jazz         12     61   13   86
+metal        13     66   13   92
+pop          14     68   13   95
+reggae       14     70   14   98
+rock         14     71   14   99
+All         138    690  139  967
+
+CV folds (train+val) per genre:
+cv_fold     0   1   2   3   4
+genre                        
+blues      17  17  17  18  17
+classical  18  17  17  17  17
+country    17  17  17  17  17
+disco      17  17  17  17  17
+hiphop     17  16  17  17  17
+jazz       15  15  15  15  14
+metal      16  16  16  15  16
+pop        16  17  16  16  16
+reggae     16  17  17  17  17
+rock       17  17  17  17  17
+
+Mel cache shapes: {(128, 1288): 967}
+Leakage checks: every group in one split OK, no similar pair across splits OK, every group in one CV fold OK

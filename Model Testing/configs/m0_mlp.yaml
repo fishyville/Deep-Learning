@@ -1,0 +1,13 @@
+# M0 baseline: MLP on our hand-crafted 3-s segment features (129-d)
+name: m0_mlp
+model: mlp
+data: features
+epochs: 200
+batch: 128
+lr: 0.001
+weight_decay: 0.001
+label_smoothing: 0.1
+patience: 20
+mixup_alpha: 0
+mlp: {hidden: [256, 128], dropout: 0.4}
+aug: {noise_std: 0.0}

@@ -1,0 +1,249 @@
+[23:37] step 1: EfficientAT probe 5-fold CV
+=== m4_eat_probe fold 0 ===
+    val acc 0.910  F1 0.909  gap 0.070  best ep 22  (1.9 min)
+=== m4_eat_probe fold 1 ===
+    val acc 0.910  F1 0.912  gap 0.038  best ep 12  (2.0 min)
+=== m4_eat_probe fold 2 ===
+    val acc 0.904  F1 0.904  gap 0.070  best ep 17  (5.3 min)
+=== m4_eat_probe fold 3 ===
+    val acc 0.904  F1 0.904  gap 0.063  best ep 15  (2.0 min)
+=== m4_eat_probe fold 4 ===
+    val acc 0.855  F1 0.857  gap 0.096  best ep 10  (1.8 min)
+
+Per fold val macro-F1:
+fold                  0      1      2      3      4
+experiment                                         
+ast_ft_v1_best    0.902  0.921  0.916  0.899  0.897
+cnn_v1_best       0.878  0.873  0.874  0.910  0.878
+m0_mlp            0.871  0.880  0.851  0.833  0.842
+m1_cnn_aug        0.890  0.873  0.851  0.881  0.854
+m1_cnn_noaug      0.871  0.873  0.885  0.879  0.880
+m2_ast_ft         0.883  0.878  0.841  0.856  0.787
+m2_ast_probe      0.903  0.911  0.899  0.880  0.871
+m3_panns_probe    0.832  0.880  0.821  0.849  0.780
+m4_eat_probe      0.909  0.912  0.904  0.904  0.857
+panns_ft_v1_best  0.922  0.895  0.876  0.898  0.873
+
+CV summary (mean over folds):
+                  folds    params  val_acc_mean  val_acc_std  val_f1_mean  val_f1_std  train_f1_mean  gap_f1_mean  best_epoch_mean  train_min_per_fold
+experiment                                                                                                                                            
+m3_panns_probe        5     20490         0.832        0.036        0.833       0.037          0.848        0.015              8.6               1.780
+m2_ast_ft             5  86196490         0.856        0.030        0.849       0.039          0.893        0.044              1.8              46.853
+m0_mlp                5     68234         0.856        0.020        0.856       0.020          0.997        0.142             48.4               0.525
+m1_cnn_aug            5    587434         0.870        0.018        0.870       0.017          0.960        0.091             59.4              11.148
+m1_cnn_noaug          5    587434         0.878        0.005        0.878       0.006          0.976        0.098             40.6               7.005
+cnn_v1_best           5    587434         0.883        0.015        0.883       0.016          0.990        0.108             47.2              12.489
+panns_ft_v1_best      5  79434762         0.893        0.020        0.893       0.020          0.987        0.094              8.0               6.004
+m2_ast_probe          5      9226         0.893        0.016        0.893       0.017          0.930        0.038              6.8              12.093
+m4_eat_probe          5     12810         0.896        0.023        0.897       0.023          0.965        0.067             15.2               1.963
+ast_ft_v1_best        5  86196490         0.907        0.011        0.907       0.011          0.984        0.077              7.2              17.301
+
+Mean per-class val F1:
+                  blues  classical  country  disco  hiphop  jazz  metal   pop  reggae  rock
+experiment                                                                                 
+ast_ft_v1_best     0.93       0.97     0.90   0.90    0.92  0.95   0.95  0.85    0.86  0.85
+cnn_v1_best        0.95       0.96     0.83   0.87    0.90  0.91   0.94  0.82    0.84  0.80
+m0_mlp             0.89       0.96     0.83   0.81    0.84  0.93   0.92  0.86    0.79  0.72
+m1_cnn_aug         0.91       0.96     0.82   0.88    0.90  0.89   0.95  0.81    0.85  0.74
+m1_cnn_noaug       0.94       0.96     0.84   0.88    0.89  0.89   0.94  0.83    0.83  0.79
+m2_ast_ft          0.84       0.98     0.84   0.83    0.92  0.93   0.91  0.84    0.82  0.57
+m2_ast_probe       0.87       0.98     0.87   0.90    0.91  0.96   0.96  0.85    0.87  0.76
+m3_panns_probe     0.79       0.98     0.77   0.82    0.90  0.94   0.91  0.78    0.84  0.61
+m4_eat_probe       0.91       0.98     0.87   0.90    0.92  0.95   0.93  0.88    0.89  0.75
+panns_ft_v1_best   0.92       0.98     0.88   0.88    0.91  0.95   0.93  0.84    0.88  0.77
+[23:50] step 2: EfficientAT fine-tune Optuna search
+study eat_ft_v1: 0 trials already done, running 25 more (base configs/m4_eat_ft.yaml, fold -1, 2026-11-23 23:50)
+runs\m4_eat_probe_s42\best.pt missing -> training configs/m4_eat_probe.yaml first
+m4_eat_probe_s42: 0.013 M trainable / 4.2 M params | train 690 clips, val 139 clips | device cuda
+ep   1 | batch loss 2.189 | train F1 nan acc nan | val F1 0.718 acc 0.727 loss 1.931 *
+ep   2 | batch loss 1.589 | train F1 nan acc nan | val F1 0.803 acc 0.806 loss 0.986 *
+ep   3 | batch loss 1.016 | train F1 nan acc nan | val F1 0.862 acc 0.863 loss 0.618 *
+ep   4 | batch loss 0.895 | train F1 nan acc nan | val F1 0.869 acc 0.871 loss 0.535 *
+ep   5 | batch loss 0.837 | train F1 nan acc nan | val F1 0.877 acc 0.878 loss 0.492 *
+ep  10 | batch loss 0.760 | train F1 nan acc nan | val F1 0.877 acc 0.878 loss 0.452 *
+ep  11 | batch loss 0.729 | train F1 nan acc nan | val F1 0.884 acc 0.885 loss 0.447 *
+ep  13 | batch loss 0.722 | train F1 nan acc nan | val F1 0.892 acc 0.892 loss 0.450 *
+ep  15 | batch loss 0.704 | train F1 nan acc nan | val F1 0.876 acc 0.878 loss 0.459
+ep  20 | batch loss 0.676 | train F1 nan acc nan | val F1 0.884 acc 0.885 loss 0.449
+early stop at epoch 21 (best epoch 13)
+
+BEST epoch 13: train F1 0.967 | val acc 0.892 F1 0.892 | gap 0.075 | 1.2 min | allocated 0.64 GB, peak 4.69 GB / 8.0 GB
+val per-class F1: {'blues': 0.93, 'classical': 0.97, 'country': 0.77, 'disco': 0.96, 'hiphop': 0.9, 'jazz': 0.96, 'metal': 0.96, 'pop': 0.88, 'reggae': 0.86, 'rock': 0.73}
+
+--- trial 0: {'lr': 5.6115164153345e-05, 'head_lr': 0.0025369990766817706, 'layer_decay': 0.892797576724562, 'weight_decay': 0.004128205343826225, 'efficientat.train_layers': 6, 'crop_frames': 500, 'augment': 'specaug_mixup'}
+    val F1 0.883 | acc 0.885 | train F1 0.932 | gap 0.049 | best ep 1/9 | 1.4 min
+
+--- trial 1: {'lr': 0.000462258900102083, 'head_lr': 0.00020589728197687926, 'layer_decay': 0.6727299868828402, 'weight_decay': 0.0003126102910311062, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    val F1 0.897 | acc 0.899 | train F1 0.956 | gap 0.059 | best ep 9/17 | 0.9 min
+
+--- trial 2: {'lr': 8.168455894760161e-05, 'head_lr': 0.0014447746112718689, 'layer_decay': 0.6798695128633439, 'weight_decay': 0.0024428866967349987, 'efficientat.train_layers': 17, 'crop_frames': 500, 'augment': 'specaug'}
+    val F1 0.870 | acc 0.871 | train F1 0.925 | gap 0.055 | best ep 1/9 | 0.6 min
+
+--- trial 3: {'lr': 4.066563313514796e-05, 'head_lr': 0.00013940346079873228, 'layer_decay': 0.8736932106048627, 'weight_decay': 0.0015415527060141947, 'efficientat.train_layers': 11, 'crop_frames': 500, 'augment': 'none'}
+    val F1 0.869 | acc 0.871 | train F1 0.944 | gap 0.075 | best ep 3/11 | 0.2 min
+
+--- trial 4: {'lr': 0.00012399967836846095, 'head_lr': 0.00018752209455786411, 'layer_decay': 0.9878338511058234, 'weight_decay': 0.012361188797337346, 'efficientat.train_layers': 6, 'crop_frames': 500, 'augment': 'specaug_mixup'}
+    val F1 0.874 | acc 0.878 | train F1 0.914 | gap 0.040 | best ep 4/12 | 0.2 min
+
+--- trial 5: {'lr': 5.989003672254293e-05, 'head_lr': 0.0002516607127550297, 'layer_decay': 0.9314950036607718, 'weight_decay': 0.0009180504074572436, 'efficientat.train_layers': 11, 'crop_frames': 500, 'augment': 'none'}
+    pruned at epoch 12 (best val F1 so far 0.877)
+
+--- trial 6: {'lr': 1.0257563974185649e-05, 'head_lr': 0.0016015312171361203, 'layer_decay': 0.8827429375390468, 'weight_decay': 0.00928043812399718, 'efficientat.train_layers': 6, 'crop_frames': 1000, 'augment': 'none'}
+    pruned at epoch 12 (best val F1 so far 0.884)
+
+--- trial 7: {'lr': 4.187594718900626e-05, 'head_lr': 0.0003022283475646735, 'layer_decay': 0.8918424713352255, 'weight_decay': 0.005257127272786869, 'efficientat.train_layers': 6, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.885 | acc 0.885 | train F1 0.965 | gap 0.081 | best ep 1/9 | 0.3 min
+
+--- trial 8: {'lr': 0.0005108804805855635, 'head_lr': 0.00017671281081365587, 'layer_decay': 0.6892679148696518, 'weight_decay': 0.0003792683469104312, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    val F1 0.897 | acc 0.899 | train F1 0.962 | gap 0.065 | best ep 9/17 | 0.5 min
+
+--- trial 9: {'lr': 0.00022630050402607305, 'head_lr': 0.0006818343793486478, 'layer_decay': 0.8401055673550257, 'weight_decay': 0.00017502335751155487, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    pruned at epoch 6 (best val F1 so far 0.880)
+
+--- trial 10: {'lr': 0.0005470168919196061, 'head_lr': 0.0013425787412931042, 'layer_decay': 0.6968981213565935, 'weight_decay': 0.03230874575096438, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    val F1 0.897 | acc 0.899 | train F1 0.977 | gap 0.080 | best ep 9/17 | 0.5 min
+
+--- trial 11: {'lr': 0.0005496931640646843, 'head_lr': 0.0001285734166401905, 'layer_decay': 0.6283866437098308, 'weight_decay': 0.0012738157908684592, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    val F1 0.897 | acc 0.899 | train F1 0.959 | gap 0.062 | best ep 9/17 | 0.5 min
+
+--- trial 12: {'lr': 0.00044157347016844135, 'head_lr': 0.0001972039146131163, 'layer_decay': 0.6270355364096215, 'weight_decay': 0.00010847631634846482, 'efficientat.train_layers': 6, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    pruned at epoch 6 (best val F1 so far 0.884)
+
+--- trial 13: {'lr': 0.0007361639174865802, 'head_lr': 0.0001764637697491766, 'layer_decay': 0.7049139678894758, 'weight_decay': 0.00031098455890267337, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'none'}
+    pruned at epoch 10 (best val F1 so far 0.885)
+
+--- trial 14: {'lr': 0.0007250805086793078, 'head_lr': 0.00025082346533621645, 'layer_decay': 0.7471332185074695, 'weight_decay': 0.0004906358458409999, 'efficientat.train_layers': 6, 'crop_frames': 1000, 'augment': 'specaug_mixup'}
+    val F1 0.897 | acc 0.899 | train F1 0.959 | gap 0.062 | best ep 6/14 | 0.4 min
+
+--- trial 15: {'lr': 0.00025177465994588236, 'head_lr': 0.0003557799466605317, 'layer_decay': 0.6275189709047312, 'weight_decay': 0.0005584529312803817, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.898 | acc 0.899 | train F1 0.945 | gap 0.047 | best ep 7/15 | 0.5 min
+
+--- trial 16: {'lr': 0.00017927415615526747, 'head_lr': 0.00028765966022908696, 'layer_decay': 0.6624908030731549, 'weight_decay': 0.000141096876961708, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.899 | acc 0.899 | train F1 0.938 | gap 0.039 | best ep 7/15 | 0.5 min
+
+--- trial 17: {'lr': 0.00027432915885290405, 'head_lr': 0.0003775226879643616, 'layer_decay': 0.7539991323967006, 'weight_decay': 0.0007084824583622799, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    pruned at epoch 9 (best val F1 so far 0.893)
+
+--- trial 18: {'lr': 6.687160107371606e-05, 'head_lr': 0.0002755110521029252, 'layer_decay': 0.7050407461124566, 'weight_decay': 0.0004057584964520397, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    pruned at epoch 9 (best val F1 so far 0.892)
+
+--- trial 19: {'lr': 4.1699826334888755e-05, 'head_lr': 0.000137610659832571, 'layer_decay': 0.6136706803189925, 'weight_decay': 0.00010129844051072614, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    pruned at epoch 6 (best val F1 so far 0.883)
+
+--- trial 20: {'lr': 0.0001650603896160849, 'head_lr': 0.0001728499570439829, 'layer_decay': 0.6603109150156595, 'weight_decay': 0.00020819302797476225, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.899 | acc 0.899 | train F1 0.935 | gap 0.036 | best ep 8/16 | 0.5 min
+
+--- trial 21: {'lr': 0.0003851884834488538, 'head_lr': 0.0004314684248637558, 'layer_decay': 0.6009248913303298, 'weight_decay': 0.0001669750812516838, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.899 | acc 0.899 | train F1 0.938 | gap 0.039 | best ep 6/14 | 0.4 min
+
+--- trial 22: {'lr': 8.490529006849662e-05, 'head_lr': 0.0006123317797504103, 'layer_decay': 0.6182088630340661, 'weight_decay': 0.00030604149174754075, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    pruned at epoch 6 (best val F1 so far 0.885)
+
+--- trial 23: {'lr': 9.430836057460928e-05, 'head_lr': 0.00010956077384416484, 'layer_decay': 0.6912589296315935, 'weight_decay': 0.00012141836061765219, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    pruned at epoch 9 (best val F1 so far 0.892)
+
+--- trial 24: {'lr': 0.00022067900192376466, 'head_lr': 0.0001993940220218756, 'layer_decay': 0.7306944786260506, 'weight_decay': 0.00013170401873603487, 'efficientat.train_layers': 11, 'crop_frames': 1000, 'augment': 'specaug'}
+    val F1 0.899 | acc 0.899 | train F1 0.953 | gap 0.054 | best ep 8/16 | 0.5 min
+
+eat_ft_v1: 25 trials {'COMPLETE': 15, 'PRUNED': 10}
+top trials:
+ number  value        lr   head_lr  layer_decay  weight_decay  efficientat.train_layers  crop_frames       augment  gap_f1  best_epoch  minutes
+     20 0.8991 0.0001651 0.0001728       0.6603     0.0002082                        11         1000       specaug 0.03591           8      0.5
+     21 0.8991 0.0003852 0.0004315       0.6009      0.000167                        11         1000       specaug 0.03899           6     0.45
+     24 0.8991 0.0002207 0.0001994       0.7307     0.0001317                        11         1000       specaug 0.05372           8      0.5
+     16 0.8991 0.0001793 0.0002877       0.6625     0.0001411                        11         1000       specaug  0.0391           7     0.47
+     15 0.8982 0.0002518 0.0003558       0.6275     0.0005585                        11         1000       specaug 0.04725           7     0.47
+      8 0.8971 0.0005109 0.0001767       0.6893     0.0003793                        11         1000 specaug_mixup 0.06524           9     0.51
+      1 0.8971 0.0004623 0.0002059       0.6727     0.0003126                        11         1000 specaug_mixup 0.05933           9      0.9
+     10 0.8971  0.000547  0.001343       0.6969       0.03231                        11         1000 specaug_mixup 0.07983           9     0.51
+best: trial 16, val F1 0.8991 -> tuning\eat_ft_v1\best_config.yaml
+[00:02] step 3: EfficientAT best fine-tune 5-fold CV
+=== eat_ft_v1_best fold 0 ===
+    val acc 0.904  F1 0.902  gap 0.045  best ep 3  (2.6 min)
+=== eat_ft_v1_best fold 1 ===
+    val acc 0.910  F1 0.910  gap 0.023  best ep 3  (2.6 min)
+=== eat_ft_v1_best fold 2 ===
+    val acc 0.880  F1 0.879  gap 0.092  best ep 1  (2.4 min)
+=== eat_ft_v1_best fold 3 ===
+    val acc 0.904  F1 0.902  gap 0.050  best ep 10  (3.1 min)
+=== eat_ft_v1_best fold 4 ===
+    val acc 0.867  F1 0.866  gap 0.088  best ep 1  (2.5 min)
+
+Per fold val macro-F1:
+fold                  0      1      2      3      4
+experiment                                         
+ast_ft_v1_best    0.902  0.921  0.916  0.899  0.897
+cnn_v1_best       0.878  0.873  0.874  0.910  0.878
+eat_ft_v1_best    0.902  0.910  0.879  0.902  0.866
+m0_mlp            0.871  0.880  0.851  0.833  0.842
+m1_cnn_aug        0.890  0.873  0.851  0.881  0.854
+m1_cnn_noaug      0.871  0.873  0.885  0.879  0.880
+m2_ast_ft         0.883  0.878  0.841  0.856  0.787
+m2_ast_probe      0.903  0.911  0.899  0.880  0.871
+m3_panns_probe    0.832  0.880  0.821  0.849  0.780
+m4_eat_probe      0.909  0.912  0.904  0.904  0.857
+panns_ft_v1_best  0.922  0.895  0.876  0.898  0.873
+
+CV summary (mean over folds):
+                  folds    params  val_acc_mean  val_acc_std  val_f1_mean  val_f1_std  train_f1_mean  gap_f1_mean  best_epoch_mean  train_min_per_fold
+experiment                                                                                                                                            
+m3_panns_probe        5     20490         0.832        0.036        0.833       0.037          0.848        0.015              8.6               1.780
+m2_ast_ft             5  86196490         0.856        0.030        0.849       0.039          0.893        0.044              1.8              46.853
+m0_mlp                5     68234         0.856        0.020        0.856       0.020          0.997        0.142             48.4               0.525
+m1_cnn_aug            5    587434         0.870        0.018        0.870       0.017          0.960        0.091             59.4              11.148
+m1_cnn_noaug          5    587434         0.878        0.005        0.878       0.006          0.976        0.098             40.6               7.005
+cnn_v1_best           5    587434         0.883        0.015        0.883       0.016          0.990        0.108             47.2              12.489
+eat_ft_v1_best        5   4174714         0.893        0.019        0.892       0.019          0.952        0.060              3.6               2.420
+panns_ft_v1_best      5  79434762         0.893        0.020        0.893       0.020          0.987        0.094              8.0               6.004
+m2_ast_probe          5      9226         0.893        0.016        0.893       0.017          0.930        0.038              6.8              12.093
+m4_eat_probe          5     12810         0.896        0.023        0.897       0.023          0.965        0.067             15.2               1.963
+ast_ft_v1_best        5  86196490         0.907        0.011        0.907       0.011          0.984        0.077              7.2              17.301
+
+Mean per-class val F1:
+                  blues  classical  country  disco  hiphop  jazz  metal   pop  reggae  rock
+experiment                                                                                 
+ast_ft_v1_best     0.93       0.97     0.90   0.90    0.92  0.95   0.95  0.85    0.86  0.85
+cnn_v1_best        0.95       0.96     0.83   0.87    0.90  0.91   0.94  0.82    0.84  0.80
+eat_ft_v1_best     0.91       0.98     0.83   0.91    0.94  0.94   0.93  0.87    0.87  0.72
+m0_mlp             0.89       0.96     0.83   0.81    0.84  0.93   0.92  0.86    0.79  0.72
+m1_cnn_aug         0.91       0.96     0.82   0.88    0.90  0.89   0.95  0.81    0.85  0.74
+m1_cnn_noaug       0.94       0.96     0.84   0.88    0.89  0.89   0.94  0.83    0.83  0.79
+m2_ast_ft          0.84       0.98     0.84   0.83    0.92  0.93   0.91  0.84    0.82  0.57
+m2_ast_probe       0.87       0.98     0.87   0.90    0.91  0.96   0.96  0.85    0.87  0.76
+m3_panns_probe     0.79       0.98     0.77   0.82    0.90  0.94   0.91  0.78    0.84  0.61
+m4_eat_probe       0.91       0.98     0.87   0.90    0.92  0.95   0.93  0.88    0.89  0.75
+panns_ft_v1_best   0.92       0.98     0.88   0.88    0.91  0.95   0.93  0.84    0.88  0.77
+[00:15] step 4: locked test set
+m4_eat_probe     single 0.930 +- 0.013 | ensemble F1 0.936 [0.889, 0.971] acc 0.935
+eat_ft_v1_best   single 0.916 +- 0.012 | ensemble F1 0.929 [0.879, 0.968] acc 0.928
+
+TEST SET (138 clips, used once):
+                  cv_val_f1  test_f1_single_mean  test_f1_single_std  test_acc_single_mean  test_f1_ensemble  test_f1_ci_low  test_f1_ci_high  test_acc_ensemble  test_acc_ci_low  test_acc_ci_high  test_precision_ensemble  test_recall_ensemble  test_loss_ensemble
+experiment                                                                                                                                                                                                                                                            
+m0_mlp                0.856                0.860               0.021                 0.856             0.873           0.815            0.922              0.870            0.812             0.920                    0.878                 0.873               0.610
+m1_cnn_noaug          0.878                0.888               0.030                 0.887             0.915           0.862            0.956              0.913            0.862             0.956                    0.918                 0.916               0.519
+m1_cnn_aug            0.870                0.878               0.016                 0.877             0.879           0.821            0.928              0.877            0.819             0.928                    0.883                 0.880               0.544
+cnn_v1_best           0.883                0.864               0.038                 0.865             0.915           0.860            0.955              0.913            0.862             0.956                    0.918                 0.915               0.392
+m2_ast_probe          0.893                0.872               0.014                 0.870             0.872           0.808            0.923              0.870            0.812             0.928                    0.875                 0.871               0.493
+m2_ast_ft             0.849                0.841               0.033                 0.851             0.854           0.792            0.912              0.862            0.804             0.920                    0.884                 0.865               0.505
+ast_ft_v1_best        0.907                0.884               0.016                 0.884             0.906           0.851            0.947              0.906            0.855             0.949                    0.905                 0.908               0.437
+m3_panns_probe        0.833                0.851               0.030                 0.851             0.868           0.806            0.919              0.870            0.812             0.920                    0.875                 0.872               0.709
+panns_ft_v1_best      0.893                0.893               0.017                 0.893             0.905           0.850            0.947              0.906            0.855             0.949                    0.910                 0.909               0.438
+m4_eat_probe          0.897                0.930               0.013                 0.929             0.936           0.889            0.971              0.935            0.891             0.971                    0.938                 0.937               0.431
+eat_ft_v1_best        0.892                0.916               0.012                 0.914             0.928           0.879            0.968              0.928            0.884             0.971                    0.932                 0.929               0.404
+
+Test per-class F1 (ensemble):
+                  blues  classical  country  disco  hiphop  jazz  metal   pop  reggae  rock
+experiment                                                                                 
+m0_mlp             0.88       1.00     0.75   0.82    0.74  1.00   0.96  0.97    0.80  0.82
+m1_cnn_noaug       1.00       0.97     0.83   0.84    0.86  1.00   1.00  0.93    0.93  0.80
+m1_cnn_aug         1.00       1.00     0.80   0.87    0.82  1.00   0.92  0.89    0.77  0.72
+cnn_v1_best        1.00       1.00     0.86   0.84    0.82  1.00   0.89  0.96    0.90  0.89
+m2_ast_probe       0.83       1.00     0.83   0.83    0.90  0.96   0.89  0.92    0.83  0.74
+m2_ast_ft          0.90       1.00     0.84   0.82    0.85  1.00   0.87  0.89    0.86  0.53
+ast_ft_v1_best     0.97       1.00     0.87   0.69    0.93  1.00   0.96  0.90    0.93  0.82
+m3_panns_probe     0.88       1.00     0.79   0.87    0.90  0.96   0.96  0.85    0.83  0.67
+panns_ft_v1_best   0.93       1.00     0.86   0.90    0.87  1.00   1.00  0.93    0.82  0.75
+m4_eat_probe       0.97       1.00     0.86   0.93    0.90  1.00   0.96  1.00    0.89  0.86
+eat_ft_v1_best     0.97       1.00     0.87   0.90    0.89  1.00   0.92  0.96    0.93  0.85
+[00:17] all done

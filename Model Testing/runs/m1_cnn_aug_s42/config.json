@@ -1,0 +1,35 @@
+{
+  "name": "m1_cnn_aug",
+  "model": "cnn",
+  "data": "mel",
+  "epochs": 100,
+  "batch": 64,
+  "crops_per_clip": 8,
+  "lr": 0.001,
+  "weight_decay": 0.001,
+  "label_smoothing": 0.1,
+  "patience": 15,
+  "mixup_alpha": 0.3,
+  "cnn": {
+    "base": 32,
+    "conv_dropout": [
+      0.1,
+      0.1,
+      0.2,
+      0.2
+    ],
+    "head_dropout": 0.5
+  },
+  "aug": {
+    "gain_db": 6,
+    "specaug": {
+      "n_freq": 2,
+      "max_f": 15,
+      "n_time": 2,
+      "max_t": 20
+    }
+  },
+  "fold": -1,
+  "seed": 42,
+  "run": "m1_cnn_aug_s42"
+}

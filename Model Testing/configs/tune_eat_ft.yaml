@@ -1,0 +1,23 @@
+# Optuna search for M4 EfficientAT fine-tuning (starts from the linear probe of the same split).
+# Fixed train/val split only; the winner is confirmed with 5-fold CV, the test set stays locked.
+study: eat_ft_v1
+base: configs/m4_eat_ft.yaml
+prepare: configs/m4_eat_probe.yaml
+fold: -1
+seed: 42
+overrides:
+  eval_train_every_epoch: false
+pruner: {random_trials: 8, startup_trials: 5, warmup_epochs: 6}
+space:
+  lr: {type: float, low: 1.0e-5, high: 1.0e-3, log: true}           # embedding layer + top feature layer
+  head_lr: {type: float, low: 1.0e-4, high: 3.0e-3, log: true}
+  layer_decay: {type: float, low: 0.6, high: 1.0}
+  weight_decay: {type: float, low: 1.0e-4, high: 5.0e-2, log: true}
+  efficientat.train_layers: {type: categorical, choices: [6, 11, 17]}   # top blocks / most / all
+  crop_frames: {type: categorical, choices: [500, 1000]}
+  augment: {type: categorical, choices: [none, specaug, specaug_mixup]}
+presets:
+  augment:
+    none: {aug: {}, mixup_alpha: 0}
+    specaug: {aug: {specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 100}}, mixup_alpha: 0}
+    specaug_mixup: {aug: {specaug: {n_freq: 2, max_f: 24, n_time: 2, max_t: 100}}, mixup_alpha: 0.3}

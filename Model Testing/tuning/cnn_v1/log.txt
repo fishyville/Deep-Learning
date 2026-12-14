@@ -1,0 +1,103 @@
+study cnn_v1: 0 trials already done, running 30 more (base configs/m1_cnn_noaug.yaml, fold -1, 2026-11-23 02:12)
+
+--- trial 0: {'lr': 0.0007106591851092234, 'weight_decay': 0.022648248189516842, 'batch': 32, 'label_smoothing': 0.031198904067240532, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.5879639408647976, 'conv_dropout': 'low', 'augment': 'light'}
+    val F1 0.928 | acc 0.928 | train F1 0.998 | gap 0.071 | best ep 43/58 | 8.6 min
+
+--- trial 1: {'lr': 0.0005866112598823575, 'weight_decay': 0.0032781876533976148, 'batch': 128, 'label_smoothing': 0.0912139968434072, 'crop_frames': 129, 'cnn.base': 32, 'cnn.head_dropout': 0.4430179407605753, 'conv_dropout': 'high', 'augment': 'none'}
+    val F1 0.882 | acc 0.885 | train F1 0.949 | gap 0.068 | best ep 62/77 | 6.4 min
+
+--- trial 2: {'lr': 0.0014499541897465388, 'weight_decay': 0.0012311503632415643, 'batch': 64, 'label_smoothing': 0.1818640804157564, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.2739417822102108, 'conv_dropout': 'low', 'augment': 'light'}
+    val F1 0.913 | acc 0.914 | train F1 1.000 | gap 0.087 | best ep 30/45 | 11.6 min
+
+--- trial 3: {'lr': 0.00047109025136420144, 'weight_decay': 0.00012942956115511228, 'batch': 64, 'label_smoothing': 0.1657475018303859, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.22982025747190835, 'conv_dropout': 'low', 'augment': 'mixup'}
+    val F1 0.906 | acc 0.906 | train F1 1.000 | gap 0.094 | best ep 49/64 | 10.1 min
+
+--- trial 4: {'lr': 0.0017717057775181906, 'weight_decay': 0.00015255188579331395, 'batch': 128, 'label_smoothing': 0.12465962536551159, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.4550229885420852, 'conv_dropout': 'low', 'augment': 'full'}
+    val F1 0.920 | acc 0.921 | train F1 0.973 | gap 0.053 | best ep 35/50 | 7.9 min
+
+--- trial 5: {'lr': 0.0009352266009013888, 'weight_decay': 0.001971844222061616, 'batch': 32, 'label_smoothing': 0.006285837137346851, 'crop_frames': 129, 'cnn.base': 32, 'cnn.head_dropout': 0.3641531692142519, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 21 (best val F1 so far 0.848)
+
+--- trial 6: {'lr': 0.0012898078364194318, 'weight_decay': 0.014411644831969477, 'batch': 128, 'label_smoothing': 0.10786844838313014, 'crop_frames': 215, 'cnn.base': 16, 'cnn.head_dropout': 0.3708431154505025, 'conv_dropout': 'mid', 'augment': 'none'}
+    pruned at epoch 15 (best val F1 so far 0.695)
+
+--- trial 7: {'lr': 0.0006527342871386315, 'weight_decay': 0.021662155489352172, 'batch': 128, 'label_smoothing': 0.0727259204758588, 'crop_frames': 129, 'cnn.base': 32, 'cnn.head_dropout': 0.313936197750987, 'conv_dropout': 'mid', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.781)
+
+--- trial 8: {'lr': 0.0021334018258692584, 'weight_decay': 0.0002040540992212485, 'batch': 32, 'label_smoothing': 0.11692001615063805, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.5684346163698698, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 37 (best val F1 so far 0.906)
+
+--- trial 9: {'lr': 0.0006724335348239859, 'weight_decay': 0.01570850851606198, 'batch': 32, 'label_smoothing': 0.13910188470124285, 'crop_frames': 129, 'cnn.base': 32, 'cnn.head_dropout': 0.5761777781508618, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.788)
+
+--- trial 10: {'lr': 0.00039193110520045586, 'weight_decay': 0.0002532499766567847, 'batch': 32, 'label_smoothing': 0.030595555620979934, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.4577983896539416, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 28 (best val F1 so far 0.876)
+
+--- trial 11: {'lr': 0.0022524857907620815, 'weight_decay': 0.0006589309764358588, 'batch': 128, 'label_smoothing': 0.08354170415966836, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.2950602341758327, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 21 (best val F1 so far 0.827)
+
+--- trial 12: {'lr': 0.0028973342485709096, 'weight_decay': 0.011162641632689896, 'batch': 128, 'label_smoothing': 0.13669812759396863, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.5259867387068027, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.805)
+
+--- trial 13: {'lr': 0.0007366891111915462, 'weight_decay': 0.00019741786041072953, 'batch': 128, 'label_smoothing': 0.15607615688629253, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.4709032443211318, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.750)
+
+--- trial 14: {'lr': 0.00032987241214883875, 'weight_decay': 0.01090927143807361, 'batch': 32, 'label_smoothing': 0.028591707597544667, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.4336479176751076, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.805)
+
+--- trial 15: {'lr': 0.001999120747573541, 'weight_decay': 0.0006100880928955571, 'batch': 128, 'label_smoothing': 0.14838288706248776, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.48033941077727493, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.763)
+
+--- trial 16: {'lr': 0.0012786380993302445, 'weight_decay': 0.0006999904162902335, 'batch': 64, 'label_smoothing': 0.03311125627707559, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.5934958053347817, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 25 (best val F1 so far 0.868)
+
+--- trial 17: {'lr': 0.0024018978557855293, 'weight_decay': 0.006410496921783854, 'batch': 128, 'label_smoothing': 0.017989118283179756, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.40699023306770143, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.799)
+
+--- trial 18: {'lr': 0.0012901424048613254, 'weight_decay': 0.009473588726554575, 'batch': 32, 'label_smoothing': 0.10796020334383545, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.45550617338557853, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.817)
+
+--- trial 19: {'lr': 0.0010901468367139507, 'weight_decay': 0.0008665577129919413, 'batch': 128, 'label_smoothing': 0.11049080169924091, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.4560044320173846, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.767)
+
+--- trial 20: {'lr': 0.0006785503060695817, 'weight_decay': 0.008494638391771453, 'batch': 32, 'label_smoothing': 0.035560948793753024, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.5529120571242779, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.775)
+
+--- trial 21: {'lr': 0.0017486518942980344, 'weight_decay': 0.014605295974593863, 'batch': 64, 'label_smoothing': 0.1909548862624941, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.4504002522493902, 'conv_dropout': 'low', 'augment': 'light'}
+    val F1 0.921 | acc 0.921 | train F1 0.998 | gap 0.078 | best ep 31/46 | 11.3 min
+
+--- trial 22: {'lr': 0.0022026502145735, 'weight_decay': 0.0009810034678266399, 'batch': 64, 'label_smoothing': 0.13473688970559314, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.515475808631119, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.825)
+
+--- trial 23: {'lr': 0.00038632152169137626, 'weight_decay': 0.009261909532718663, 'batch': 32, 'label_smoothing': 0.11174539581067515, 'crop_frames': 215, 'cnn.base': 32, 'cnn.head_dropout': 0.5794284066557442, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 15 (best val F1 so far 0.767)
+
+--- trial 24: {'lr': 0.00268343810980991, 'weight_decay': 0.0030929962972206333, 'batch': 128, 'label_smoothing': 0.09328329707078861, 'crop_frames': 129, 'cnn.base': 48, 'cnn.head_dropout': 0.5106051172128092, 'conv_dropout': 'low', 'augment': 'full'}
+    pruned at epoch 15 (best val F1 so far 0.776)
+
+--- trial 25: {'lr': 0.0014629436453456692, 'weight_decay': 0.00772320320533876, 'batch': 64, 'label_smoothing': 0.18285621336455468, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.43015713520207194, 'conv_dropout': 'low', 'augment': 'light'}
+    val F1 0.927 | acc 0.928 | train F1 0.998 | gap 0.071 | best ep 30/45 | 11.1 min
+
+--- trial 26: {'lr': 0.002113002415642369, 'weight_decay': 0.025424055986812587, 'batch': 64, 'label_smoothing': 0.15276783679768116, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.45921778953878073, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 24 (best val F1 so far 0.875)
+
+--- trial 27: {'lr': 0.001885381870794491, 'weight_decay': 0.018167653325657177, 'batch': 64, 'label_smoothing': 0.09244090218623058, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.43119946449191915, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 35 (best val F1 so far 0.912)
+
+--- trial 28: {'lr': 0.0009705048790637088, 'weight_decay': 0.005523663293202229, 'batch': 64, 'label_smoothing': 0.15178257015421312, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.5068357670640158, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 24 (best val F1 so far 0.873)
+
+--- trial 29: {'lr': 0.0022310808831811873, 'weight_decay': 0.004298400031523746, 'batch': 64, 'label_smoothing': 0.13947324750103265, 'crop_frames': 215, 'cnn.base': 48, 'cnn.head_dropout': 0.3991292883885355, 'conv_dropout': 'low', 'augment': 'light'}
+    pruned at epoch 35 (best val F1 so far 0.905)
+
+cnn_v1: 30 trials {'PRUNED': 23, 'COMPLETE': 7}
+top trials:
+ number  value        lr  weight_decay  batch  label_smoothing  crop_frames  cnn.base  cnn.head_dropout conv_dropout augment  gap_f1  best_epoch  minutes
+      0  0.928 0.0007107       0.02265     32           0.0312          215        32             0.588          low   light  0.0705          43     8.62
+     25 0.9273  0.001463      0.007723     64           0.1829          215        48            0.4302          low   light 0.07122          30    11.08
+     21 0.9208  0.001749       0.01461     64            0.191          215        48            0.4504          low   light 0.07764          31    11.31
+      4 0.9202  0.001772     0.0001526    128           0.1247          129        48             0.455          low    full 0.05273          35     7.86
+      2 0.9131   0.00145      0.001231     64           0.1819          215        48            0.2739          low   light 0.08694          30    11.62
+      3 0.9059 0.0004711     0.0001294     64           0.1657          129        48            0.2298          low   mixup 0.09413          49    10.11
+      1 0.8816 0.0005866      0.003278    128          0.09121          129        32             0.443         high    none 0.06758          62     6.39
+best: trial 0, val F1 0.9280 -> tuning\cnn_v1\best_config.yaml

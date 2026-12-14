@@ -1,0 +1,36 @@
+{
+  "name": "cnn_v1_best",
+  "model": "cnn",
+  "data": "mel",
+  "epochs": 100,
+  "batch": 32,
+  "crops_per_clip": 8,
+  "lr": 0.0007106591851092234,
+  "weight_decay": 0.022648248189516842,
+  "label_smoothing": 0.031198904067240532,
+  "patience": 15,
+  "mixup_alpha": 0,
+  "cnn": {
+    "base": 32,
+    "conv_dropout": [
+      0.05,
+      0.05,
+      0.1,
+      0.1
+    ],
+    "head_dropout": 0.5879639408647976
+  },
+  "aug": {
+    "gain_db": 3,
+    "specaug": {
+      "n_freq": 1,
+      "max_f": 10,
+      "n_time": 1,
+      "max_t": 10
+    }
+  },
+  "crop_frames": 215,
+  "fold": 1,
+  "seed": 42,
+  "run": "cnn_v1_best_fold1_s42"
+}

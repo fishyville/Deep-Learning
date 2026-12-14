@@ -1,0 +1,13 @@
+file,genre,pred,conf,p_true
+hiphop.00000.wav,hiphop,disco,0.8682154,0.07073842
+reggae.00052.wav,reggae,hiphop,0.85004205,0.0039152647
+country.00014.wav,country,disco,0.62316656,0.079537
+hiphop.00005.wav,hiphop,metal,0.5128395,0.398295
+metal.00075.wav,metal,rock,0.50136024,0.43787766
+rock.00089.wav,rock,disco,0.4976441,0.12731507
+rock.00035.wav,rock,country,0.43859372,0.08024215
+hiphop.00055.wav,hiphop,reggae,0.4202413,0.28628036
+country.00039.wav,country,disco,0.3650492,0.12419467
+disco.00063.wav,disco,hiphop,0.3470428,0.24154747
+country.00029.wav,country,reggae,0.29767245,0.28602356
+pop.00005.wav,pop,metal,0.25087234,0.08993956

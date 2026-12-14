@@ -1,0 +1,21 @@
+# M2 stage 1: linear probe. AST encoder frozen, only the new head (LayerNorm -> Dropout -> Linear) learns.
+name: m2_ast_probe
+model: ast
+data: ast
+protocol: A
+epochs: 15
+batch: 16
+crops_per_clip: 1          # one random 10.24-s window per clip per epoch
+eval_hop: 982              # evaluation: 3 windows (start, middle, end) cover the whole 29.9-s clip
+lr: 1.0e-3                 # head lr
+weight_decay: 1.0e-3
+label_smoothing: 0.1
+warmup_frac: 0.1
+patience: 5
+mixup_alpha: 0
+aug: {}
+eval_clips_per_chunk: 16
+ast:
+  weights: pretrained/ast-audioset
+  train_layers: 0
+  head_dropout: 0.3
