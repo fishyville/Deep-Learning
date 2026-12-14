@@ -2,6 +2,10 @@
 # Only these three folders (and this file) are tracked; everything else here is ignored.
 /*
 !/.gitignore
+# Streamlit Community Cloud entry point (see streamlit_app.py)
+!/streamlit_app.py
+!/requirements.txt
+!/.streamlit/
 !/Final Project/
 !/Model Testing/
 !/Handover/

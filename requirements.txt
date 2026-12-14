@@ -1,0 +1,13 @@
+# Dependencies for the Streamlit Community Cloud deployment (entry point: streamlit_app.py).
+# Needs Python 3.11 (set it under Advanced settings when deploying).
+# Local installs use "Final Project/requirements.txt" instead.
+
+# PyTorch CPU build for Linux / Python 3.11 (the default PyPI build would pull ~3 GB of CUDA libraries)
+torch @ https://download.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl
+safetensors==0.8.0
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.4.6
+streamlit==1.67.0
+altair==6.3.0
+pandas==3.1.1
