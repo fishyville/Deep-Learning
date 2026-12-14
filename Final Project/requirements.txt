@@ -1,5 +1,6 @@
 # Python 3.11. Versions used to train and test the model.
 # For an NVIDIA GPU install torch from https://download.pytorch.org/whl/cu128 (CPU also works, just slower).
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.11.0
 safetensors==0.8.0
 librosa==0.11.0
