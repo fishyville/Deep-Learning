@@ -1,0 +1,7 @@
+[
+  {"title": "Stayin' Alive", "artist": "Bee Gees", "genre": "disco", "file": "bee-gees_stayin-alive.mp3"},
+  {"title": "Three Little Birds", "artist": "Bob Marley", "genre": "reggae", "file": "bob-marley_three-little-birds.mp3"},
+  {"title": "Take Me Home, Country Roads", "artist": "John Denver", "genre": "country", "file": "john-denver_take-me-home-country-roads.mp3"},
+  {"title": "Lose Yourself", "artist": "Eminem", "genre": "hiphop", "file": "eminem_lose-yourself.mp3"},
+  {"title": "...Baby One More Time", "artist": "Britney Spears", "genre": "pop", "file": "britney-spears_baby-one-more-time.mp3"}
+]

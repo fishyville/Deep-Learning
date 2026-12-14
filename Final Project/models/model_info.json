@@ -1,0 +1,121 @@
+{
+  "name": "Own CNN, 5-model ensemble (GTZAN genre classifier)",
+  "genres": [
+    "blues",
+    "classical",
+    "country",
+    "disco",
+    "hiphop",
+    "jazz",
+    "metal",
+    "pop",
+    "reggae",
+    "rock"
+  ],
+  "preprocessing": {
+    "sample_rate": 22050,
+    "loudness_rms_db": -20.0,
+    "features": "128-band log-mel spectrogram (librosa, n_fft 2048, hop 512, power_to_db)",
+    "window_frames": 215,
+    "window_seconds": 4.99,
+    "window_hop_frames": 64,
+    "normalisation": "per mel band, mean/std of each member's training songs"
+  },
+  "architecture": {
+    "base_channels": 32,
+    "conv_dropout": [
+      0.05,
+      0.05,
+      0.1,
+      0.1
+    ],
+    "head_dropout": 0.5879639408647976,
+    "trainable_params": 587434,
+    "layers": "4 conv blocks (32, 64, 128, 256 channels; 3x3 conv, BatchNorm, ReLU, 2x2 max-pool, dropout), global average + max pooling, dropout, linear"
+  },
+  "training": {
+    "epochs": 100,
+    "batch": 32,
+    "lr": 0.0007106591851092234,
+    "weight_decay": 0.022648248189516842,
+    "label_smoothing": 0.031198904067240532,
+    "patience": 15,
+    "crops_per_clip": 8,
+    "augmentation": {
+      "gain_db": 3,
+      "specaug": {
+        "n_freq": 1,
+        "max_f": 10,
+        "n_time": 1,
+        "max_t": 10
+      }
+    },
+    "init": "random (trained from scratch)",
+    "hyperparameter_search": "Optuna TPE, study cnn_v1 (fixed tuning split), confirmed with 5-fold CV"
+  },
+  "data": {
+    "dataset": "GTZAN genres_original (.wav only)",
+    "train_val_clips": 829,
+    "test_clips": 138,
+    "cv_folds": 5
+  },
+  "members": [
+    {
+      "file": "cnn_fold0.safetensors",
+      "fold": 0,
+      "train_clips": 663,
+      "val_clips": 166,
+      "best_epoch": 49,
+      "val_f1": 0.8784,
+      "test_f1": 0.8785
+    },
+    {
+      "file": "cnn_fold1.safetensors",
+      "fold": 1,
+      "train_clips": 663,
+      "val_clips": 166,
+      "best_epoch": 35,
+      "val_f1": 0.8732,
+      "test_f1": 0.8321
+    },
+    {
+      "file": "cnn_fold2.safetensors",
+      "fold": 2,
+      "train_clips": 663,
+      "val_clips": 166,
+      "best_epoch": 25,
+      "val_f1": 0.8736,
+      "test_f1": 0.8162
+    },
+    {
+      "file": "cnn_fold3.safetensors",
+      "fold": 3,
+      "train_clips": 663,
+      "val_clips": 166,
+      "best_epoch": 72,
+      "val_f1": 0.9104,
+      "test_f1": 0.9009
+    },
+    {
+      "file": "cnn_fold4.safetensors",
+      "fold": 4,
+      "train_clips": 664,
+      "val_clips": 165,
+      "best_epoch": 55,
+      "val_f1": 0.8785,
+      "test_f1": 0.8933
+    }
+  ],
+  "results": {
+    "cv_val_macro_f1_mean": 0.8828,
+    "cv_val_macro_f1_std": 0.0156,
+    "test_macro_f1_single_mean": 0.8642,
+    "test_macro_f1_single_std": 0.0379,
+    "test_macro_f1_ensemble": 0.9148,
+    "test_macro_f1_ensemble_ci95": [
+      0.8597,
+      0.9552
+    ],
+    "test_accuracy_ensemble": 0.913
+  }
+}

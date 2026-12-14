@@ -1,0 +1,372 @@
+{
+  "models": [
+    {
+      "experiment": "m0_mlp",
+      "name": "Baseline MLP",
+      "kind": "hand-crafted features",
+      "group": "M0",
+      "final": false,
+      "trainable_params": 68234,
+      "minutes_per_fold": 0.5,
+      "cv_f1": 0.8555,
+      "cv_f1_std": 0.0197,
+      "cv_gap": 0.1417,
+      "test_f1_single": 0.8597,
+      "test_f1_ensemble": 0.8729,
+      "test_f1_ci": [
+        0.8154,
+        0.9221
+      ]
+    },
+    {
+      "experiment": "m1_cnn_noaug",
+      "name": "CNN, hand-tuned",
+      "kind": "from scratch",
+      "group": "M1",
+      "final": false,
+      "trainable_params": 587434,
+      "minutes_per_fold": 7.0,
+      "cv_f1": 0.8777,
+      "cv_f1_std": 0.0057,
+      "cv_gap": 0.0981,
+      "test_f1_single": 0.8881,
+      "test_f1_ensemble": 0.9146,
+      "test_f1_ci": [
+        0.8617,
+        0.9557
+      ]
+    },
+    {
+      "experiment": "m1_cnn_aug",
+      "name": "CNN + augmentation, hand-tuned",
+      "kind": "from scratch",
+      "group": "M1",
+      "final": false,
+      "trainable_params": 587434,
+      "minutes_per_fold": 11.1,
+      "cv_f1": 0.8699,
+      "cv_f1_std": 0.0172,
+      "cv_gap": 0.0905,
+      "test_f1_single": 0.8784,
+      "test_f1_ensemble": 0.8788,
+      "test_f1_ci": [
+        0.8208,
+        0.9283
+      ]
+    },
+    {
+      "experiment": "cnn_v1_best",
+      "name": "CNN, Optuna-tuned",
+      "kind": "from scratch",
+      "group": "M1",
+      "final": true,
+      "trainable_params": 587434,
+      "minutes_per_fold": 12.5,
+      "cv_f1": 0.8828,
+      "cv_f1_std": 0.0156,
+      "cv_gap": 0.1075,
+      "test_f1_single": 0.8642,
+      "test_f1_ensemble": 0.9148,
+      "test_f1_ci": [
+        0.8597,
+        0.9552
+      ]
+    },
+    {
+      "experiment": "m2_ast_probe",
+      "name": "AST, frozen + linear head",
+      "kind": "pretrained",
+      "group": "M2",
+      "final": false,
+      "trainable_params": 9226,
+      "minutes_per_fold": 12.1,
+      "cv_f1": 0.8928,
+      "cv_f1_std": 0.0167,
+      "cv_gap": 0.0375,
+      "test_f1_single": 0.8716,
+      "test_f1_ensemble": 0.8716,
+      "test_f1_ci": [
+        0.8083,
+        0.9234
+      ]
+    },
+    {
+      "experiment": "m2_ast_ft",
+      "name": "AST fine-tuned, first settings",
+      "kind": "pretrained",
+      "group": "M2",
+      "final": false,
+      "trainable_params": 86196490,
+      "minutes_per_fold": 46.9,
+      "cv_f1": 0.8488,
+      "cv_f1_std": 0.0386,
+      "cv_gap": 0.044,
+      "test_f1_single": 0.8412,
+      "test_f1_ensemble": 0.8544,
+      "test_f1_ci": [
+        0.7923,
+        0.9117
+      ]
+    },
+    {
+      "experiment": "ast_ft_v1_best",
+      "name": "AST fine-tuned, Optuna-tuned",
+      "kind": "pretrained",
+      "group": "M2",
+      "final": false,
+      "trainable_params": 86196490,
+      "minutes_per_fold": 17.3,
+      "cv_f1": 0.907,
+      "cv_f1_std": 0.0108,
+      "cv_gap": 0.0774,
+      "test_f1_single": 0.8843,
+      "test_f1_ensemble": 0.9056,
+      "test_f1_ci": [
+        0.851,
+        0.9471
+      ]
+    },
+    {
+      "experiment": "m3_panns_probe",
+      "name": "PANNs CNN14, frozen + linear head",
+      "kind": "pretrained",
+      "group": "M3",
+      "final": false,
+      "trainable_params": 20490,
+      "minutes_per_fold": 1.8,
+      "cv_f1": 0.8326,
+      "cv_f1_std": 0.0369,
+      "cv_gap": 0.0149,
+      "test_f1_single": 0.8511,
+      "test_f1_ensemble": 0.8684,
+      "test_f1_ci": [
+        0.8062,
+        0.9187
+      ]
+    },
+    {
+      "experiment": "panns_ft_v1_best",
+      "name": "PANNs CNN14 fine-tuned, Optuna-tuned",
+      "kind": "pretrained",
+      "group": "M3",
+      "final": false,
+      "trainable_params": 79434762,
+      "minutes_per_fold": 6.0,
+      "cv_f1": 0.8927,
+      "cv_f1_std": 0.0195,
+      "cv_gap": 0.0941,
+      "test_f1_single": 0.8929,
+      "test_f1_ensemble": 0.9052,
+      "test_f1_ci": [
+        0.8501,
+        0.9468
+      ]
+    },
+    {
+      "experiment": "m4_eat_probe",
+      "name": "EfficientAT, frozen + linear head",
+      "kind": "pretrained",
+      "group": "M4",
+      "final": false,
+      "trainable_params": 12810,
+      "minutes_per_fold": 2.0,
+      "cv_f1": 0.8974,
+      "cv_f1_std": 0.0226,
+      "cv_gap": 0.0674,
+      "test_f1_single": 0.9299,
+      "test_f1_ensemble": 0.9359,
+      "test_f1_ci": [
+        0.8892,
+        0.9709
+      ]
+    },
+    {
+      "experiment": "eat_ft_v1_best",
+      "name": "EfficientAT fine-tuned, Optuna-tuned",
+      "kind": "pretrained",
+      "group": "M4",
+      "final": false,
+      "trainable_params": 4174714,
+      "minutes_per_fold": 2.4,
+      "cv_f1": 0.8918,
+      "cv_f1_std": 0.0188,
+      "cv_gap": 0.0597,
+      "test_f1_single": 0.9159,
+      "test_f1_ensemble": 0.9285,
+      "test_f1_ci": [
+        0.879,
+        0.9677
+      ]
+    },
+    {
+      "experiment": "m5_mert_probe",
+      "name": "MERT, frozen + linear head",
+      "kind": "pretrained",
+      "group": "M5",
+      "final": false,
+      "trainable_params": 7703,
+      "minutes_per_fold": 5.2,
+      "cv_f1": 0.802,
+      "cv_f1_std": 0.0254,
+      "cv_gap": 0.0403,
+      "test_f1_single": 0.7807,
+      "test_f1_ensemble": 0.782,
+      "test_f1_ci": [
+        0.7018,
+        0.8428
+      ]
+    },
+    {
+      "experiment": "mert_ft_v1_best",
+      "name": "MERT fine-tuned, Optuna-tuned",
+      "kind": "pretrained",
+      "group": "M5",
+      "final": false,
+      "trainable_params": 94379415,
+      "minutes_per_fold": 10.2,
+      "cv_f1": 0.8447,
+      "cv_f1_std": 0.0259,
+      "cv_gap": 0.0341,
+      "test_f1_single": 0.8829,
+      "test_f1_ensemble": 0.907,
+      "test_f1_ci": [
+        0.8516,
+        0.9509
+      ]
+    }
+  ],
+  "final_per_class_test_f1": {
+    "blues": 1.0,
+    "classical": 1.0,
+    "country": 0.857,
+    "disco": 0.839,
+    "hiphop": 0.815,
+    "jazz": 1.0,
+    "metal": 0.889,
+    "pop": 0.963,
+    "reggae": 0.897,
+    "rock": 0.889
+  },
+  "final_test_confusion": [
+    [
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      12,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      13,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      11,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      13,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      13,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      12
+    ]
+  ]
+}
